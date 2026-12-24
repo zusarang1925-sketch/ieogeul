@@ -1090,7 +1090,7 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
     </section>
     <section class="help-sec">
       <h3>작업 백업 · 복원 (JSON)</h3>
-      <p>작업물은 이 브라우저(localStorage)에만 저장됩니다. 기기가 바뀌거나 브라우저 데이터를 지우기 전에 JSON으로 백업해 두세요.</p>
+      <p>작업물은 이 브라우저(localStorage)에만 저장됩니다. 기기가 바뀌거나 브라우저 데이터를 지우기 전에 JSON으로 백업해 두세요. 작업 백업에는 현재 프로젝트와 함께 기도 제목·연간 계획·인사 문구(v4 목회 비서)도 들어갑니다. (화면 잠금 PIN은 보안을 위해 백업에 넣지 않습니다.)</p>
       <div class="export-grid">
         <button class="btn" id="help-backup" type="button">⬇ 작업 백업 내보내기</button>
         <button class="btn" id="help-restore" type="button">⬆ 작업 백업 불러오기</button>
@@ -4307,16 +4307,22 @@ function downloadFile(name, content, mime){
 
 /* ---------- 백업 / 프리셋 공유 ---------- */
 function exportBackup(){
-  if(!state.current) return;
   var cur = state.current;
   var payload = {
-    app:'이어글', kind:'ieogeul-backup', version:3,
+    app:'이어글', kind:'ieogeul-backup', version:4,
     exportedAt:new Date().toISOString(),
-    project:JSON.parse(JSON.stringify(cur))
+    project: cur ? JSON.parse(JSON.stringify(cur)) : null,
+    /* v4 목회 비서 데이터도 함께 백업 (PIN 해시는 보안을 위해 백업 파일에 넣지 않음) */
+    v4:{
+      prayers: JSON.parse(JSON.stringify(state.prayers || [])),
+      planItems: JSON.parse(JSON.stringify(state.planItems || [])),
+      greetings: JSON.parse(JSON.stringify(state.greetings || [])),
+      greetName: state.greetName || ''
+    }
   };
-  var name = '이어글_백업_' + safeName(cur.inputs.title || getPreset(cur.presetId).name) + '_' + dateStamp(new Date()) + '.json';
+  var name = '이어글_백업_' + safeName((cur && cur.inputs.title) || getPreset(cur ? cur.presetId : '').name || '목회비서') + '_' + dateStamp(new Date()) + '.json';
   var ok = downloadFile(name, JSON.stringify(payload, null, 2), 'application/json');
-  toast(ok ? '작업 백업 JSON을 내려받았어요. (' + name + ')' : '내보내기에 실패했어요.', ok ? 'ok' : 'err');
+  toast(ok ? '작업·목회 비서 백업 JSON을 내려받았어요. (' + name + ')' : '내보내기에 실패했어요.', ok ? 'ok' : 'err');
 }
 function handleRestoreFile(file){
   if(!file) return;
@@ -4324,13 +4330,23 @@ function handleRestoreFile(file){
   reader.onload = function(){
     try{
       var data = JSON.parse(String(reader.result || ''));
-      if(!data || data.kind !== 'ieogeul-backup' || !data.project) throw new Error('bad backup');
-      if(state.current && hasContent(state.current)) archiveCurrent();
-      state.current = normalizeProject(data.project);
-      boardProjectId = null; boardPresetId = null; finalProjectId = null; liveTab = 0;
+      if(!data || data.kind !== 'ieogeul-backup' || (!data.project && !data.v4)) throw new Error('bad backup');
+      if(data.project){
+        if(state.current && hasContent(state.current)) archiveCurrent();
+        state.current = normalizeProject(data.project);
+        boardProjectId = null; boardPresetId = null; finalProjectId = null; liveTab = 0;
+      }
+      /* v4 목회 비서 백업(기도 제목·연간 계획·인사 문구)도 함께 복원 */
+      if(data.v4 && typeof data.v4 === 'object'){
+        if(Array.isArray(data.v4.prayers)) state.prayers = data.v4.prayers.filter(function(x){ return x && typeof x === 'object'; }).slice(0, 500).map(normalizePrayer);
+        if(Array.isArray(data.v4.planItems)) state.planItems = data.v4.planItems.filter(function(x){ return x && typeof x === 'object'; }).slice(0, 500).map(normalizePlanItem);
+        if(Array.isArray(data.v4.greetings)) state.greetings = data.v4.greetings.filter(function(x){ return x && typeof x === 'object'; }).map(normalizeGreeting);
+        if(typeof data.v4.greetName === 'string') state.greetName = data.v4.greetName.slice(0, 40);
+      }
       saveNow();
-      showView(hasAnyResult(state.current) ? 'board' : 'input');
-      toast('작업 백업을 불러왔어요.', 'ok');
+      if(state.current) showView(hasAnyResult(state.current) ? 'board' : 'input');
+      if(!byId('modal-assistant').hidden) setAssistantTab(asstTab);
+      toast('작업·목회 비서 백업을 불러왔어요.', 'ok');
     }catch(err){
       toast('이 파일은 이어글 작업 백업(JSON)이 아니에요.', 'err');
     }

@@ -1,10 +1,10 @@
-/* 이어글 v4.0 — 오프라인 캐싱 Service Worker
-   캐시 버전: ieogeul-v4.0
+/* 이어글 v4.1 — 오프라인 캐싱 Service Worker
+   캐시 버전: ieogeul-v4.1
    같은 폴더의 앱 껍데기(index.html·manifest·아이콘)를 캐시해 오프라인에서도 동작합니다.
    index.html을 고쳐 새 버전을 배포할 때는 이 CACHE_NAME의 버전을 올려 주세요. */
 'use strict';
 
-var CACHE_NAME = 'ieogeul-v4.0';
+var CACHE_NAME = 'ieogeul-v4.1';
 var APP_SHELL = [
   './',
   './index.html',

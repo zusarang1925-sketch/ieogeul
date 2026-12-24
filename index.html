@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="description" content="이어글 v2.0 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드. 7종 프리셋, 6개 AI 자유 선택, PWA 설치형 앱, API 키 0원, 가입 0개, 모든 내용은 내 브라우저에만 저장.">
 <meta name="theme-color" content="#1B2A41">
-<title>이어글 — 멀티 AI 협업 보드 (v2.0)</title>
+<title>이어글 — 멀티 AI 협업 보드 (v2.1)</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="application-name" content="이어글">
 <meta name="mobile-web-app-capable" content="yes">
@@ -889,9 +889,9 @@ var BUILTIN_PRESETS = [
   recommend:{ combo:'balanced', comboName:'균형 3사 (기본)', ai:['gemini','chatgpt','claude','gemini'], reason:'깊은 주해·정밀 검수·따뜻한 구어체 균형', tools:'' },
   notice:'',
   hints:{
-    audience:['평신도 성도','새신자·비신자','청년부','유초등부','교역자·목회자'],
+    audience:['평신도 성도','새신자·비신자','제직(집사·권사·장로)','청년부','유초등부','교역자·목회자'],
     length:['10분(약 2,800자)','20분(약 5,600자)','35분(약 10,500자)','50분(약 15,000자)'],
-    tone:['구어체, 따뜻하고 담대하게','구어체, 차분하고 묵상하듯','구어체, 도전적이고 힘 있게']
+    tone:['구어체, 단순·간결·명료·쉽게','구어체, 논리적·창의적·신선하게','구어체, 감동적·따뜻하고 담대하게','구어체, 유쾌하고 친근하게','구어체, 차분하고 묵상하듯','구어체, 도전적이고 힘 있게']
   },
   placeholders:{
     title:'예: 성탄절, 우리에게 오신 예수님',
@@ -959,15 +959,15 @@ var BUILTIN_PRESETS = [
 },
 {
   id:'seminar', name:'세미나 교재 & 강의안', tag:'추천', base:'seminar',
-  desc:'60분·90분·2시간·1일 특강 · 학습목표·워크시트·토론질문·강사용 노트',
-  labels:{ title:'세미나 / 강의 제목', audience:'대상 (수강생)', length:'강의 시간 / 분량', tone:'톤 / 진행 방식', extra:'회차' },
-  extraHint:{ values:['1회차','2회차','3회차','4회차','연속 시리즈'] },
+  desc:'교재·강의안 구분 · 제직 세미나 · 학습목표·워크시트·토론질문·강사용 노트',
+  labels:{ title:'세미나 / 강의 제목', audience:'대상 (수강생)', length:'강의 시간 / 분량', tone:'톤 / 진행 방식', extra:'구분 · 회차' },
+  extraHint:{ values:['교재 (참가자용)','강의안 (강사용)','교재+강의안 세트','제직 세미나','1회차','2회차','3회차','연속 시리즈'] },
   recommend:{ combo:'research', comboName:'리서치·강의형', ai:['perplexity','gemini','chatgpt','claude'], reason:'출처 조사→커리큘럼 설계→논리 점검→쉬운 설명', tools:'' },
   notice:'',
   hints:{
-    audience:['평신도 성도','교회학교 교사','청년부','교역자·목회자','새신자','일반 수강생'],
+    audience:['제직(집사·권사·장로)','평신도 성도','교회학교 교사','청년부','교역자·목회자','새신자','일반 수강생'],
     length:['60분 강의','90분 강의','2시간 세미나','1일 특강 (6시간)'],
-    tone:['쉽고 친절하게','단계별로 차근차근','토론 참여형으로','강의 중심으로 명료하게']
+    tone:['단순·간결·명료·쉽게','논리적·창의적·신선하게','감동적·유쾌하게','쉽고 친절하게','단계별로 차근차근','토론 참여형으로']
   },
   placeholders:{
     title:'예: 1회차 · 기독교 신앙의 기본 진리',
@@ -1042,7 +1042,7 @@ var BUILTIN_PRESETS = [
   hints:{
     audience:['교회 성도','지역 주민·비신자','청년·젊은 층','어르신·장년층','온라인 공유용'],
     length:['주보 양면 (A4 2쪽)','A4 단면 포스터','포스터 (A3)','카드뉴스 (정사각 1080px)','현수막 (가로형)'],
-    tone:['딥네이비·골드·아이보리 (고급스럽게)','따뜻한 크리스마스 (버건디·골드)','맑고 밝은 파스텔','차분한 수채화·자연색']
+    tone:['단순·간결·명료·쉽게','딥네이비·골드·아이보리 (고급스럽게)','따뜻한 크리스마스 (버건디·골드)','맑고 밝은 파스텔','차분한 수채화·자연색']
   },
   placeholders:{
     title:'예: 2026 성탄 감사 예배 주보',
@@ -1116,7 +1116,7 @@ var BUILTIN_PRESETS = [
   hints:{
     audience:['일반 독자','초보자','학부모','직장인','목회자·교회 리더'],
     length:['1,500자','2,500자','4,000자','6,000자'],
-    tone:['친근하고 쉬운 말로','차분한 에세이처럼','단호하고 명료하게']
+    tone:['단순·간결·명료·쉽게','친근하고 쉬운 말로','차분한 에세이처럼','단호하고 명료하게']
   },
   placeholders:{
     title:'예: 새해 성경통독, 작심삼일로 끝내지 않는 세 가지 방법',
@@ -1191,7 +1191,7 @@ var BUILTIN_PRESETS = [
   hints:{
     audience:['의사결정자·임원','실무 담당자','후원자·위원회','팀원·교역자'],
     length:['1쪽 요약','2~3쪽 보고서','5쪽 기획안','10쪽 사업계획서'],
-    tone:['간결하고 실무적으로','정중한 보고체','설득력 있게']
+    tone:['단순·간결·명료·쉽게','간결하고 실무적으로','정중한 보고체','설득력 있게']
   },
   placeholders:{
     title:'예: 2027년 상반기 청년부 전도 활성화 기획안',
@@ -1265,7 +1265,7 @@ var BUILTIN_PRESETS = [
   hints:{
     audience:['인스타그램 팔로워','X(트위터) 이용자','교회 성도','30~50대 일반인','2030 청년'],
     length:['카드뉴스 5장','카드뉴스 6장','카드뉴스 8장','짧은 글 1편'],
-    tone:['따뜻하고 다정하게','위트 있게','묵직하고 울림 있게']
+    tone:['단순·간결·명료·쉽게','따뜻하고 다정하게','위트 있게','묵직하고 울림 있게']
   },
   placeholders:{
     title:'예: 오늘 하루를 바꾸는 감사 한 줄',
@@ -1340,7 +1340,7 @@ var BUILTIN_PRESETS = [
   hints:{
     audience:['교회 성도','지역 주민·비신자','청년·젊은 층','학부모·어린이','온라인 SNS 시청자'],
     length:['30초','60초','2분','3~5분'],
-    tone:['따뜻하고 감동 있게','유쾌하고 경쾌하게','웅장하고 비전 있게','차분하고 묵상하듯']
+    tone:['단순·간결·명료·쉽게','따뜻하고 감동 있게','유쾌하고 경쾌하게','웅장하고 비전 있게','차분하고 묵상하듯']
   },
   placeholders:{
     title:'예: 2026 성탄 축하 영상',
@@ -3033,7 +3033,7 @@ function updateInstallUI(){
   if(tryBtn){ tryBtn.hidden = isStandalone(); }
   if(status){
     var s = '오프라인 캐싱(Service Worker): ';
-    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v2.0';
+    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v2.1';
     else if(location.protocol === 'file:') s += '파일(file://)로 열어 꺼짐 — 이 파일 하나로 모든 기능은 그대로 동작합니다.';
     else if(!isSecureForSW()) s += 'HTTPS 주소에서 자동으로 켜져요.';
     else s += '미등록' + (swRegError ? ' (' + swRegError + ')' : '');

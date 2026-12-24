@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
-<meta name="description" content="이어글 v4.3 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드 + 목회 비서(설교·심방 검색, 기도 제목, 연간 교회 계획표, 인사 문구, 설교 녹음 복기·습관어 체크, 주간 체크보드, 화면 잠금). 8종 프리셋, 6개 AI 자유 선택, 말투 DNA, PC↔폰 이어쓰기, 눈 편한 3종 테마, PWA 설치형 앱, 모든 내용은 내 브라우저에만 저장.">
+<meta name="description" content="이어글 v4.4 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드 + 목회 비서(설교·심방 검색, 기도 제목, 연간 교회 계획표, 인사 문구, 설교 녹음 복기·습관어 체크, 주간 체크보드, 화면 잠금). 8종 프리셋, 6개 AI 자유 선택, 말투 DNA, PC↔폰 이어쓰기, 눈 편한 3종 테마, PWA 설치형 앱, 모든 내용은 내 브라우저에만 저장.">
 <meta name="theme-color" content="#F3F5F2">
-<title>이어글 — 멀티 AI 협업 보드 · 목회 비서 (v4.3)</title>
+<title>이어글 — 멀티 AI 협업 보드 · 목회 비서 (v4.4)</title>
 <script>/* v4.1: 저장된 보기 테마를 첫 페인트 전에 바로 적용 (깜빡임 방지) */try{var __t=localStorage.getItem('ieogeul.theme');if(__t==='dark'||__t==='white')document.documentElement.setAttribute('data-theme',__t);}catch(e){}</script>
 <link rel="manifest" href="./manifest.json">
 <meta name="application-name" content="이어글">
@@ -112,6 +112,10 @@ button, input, select, textarea{font-family:inherit}
 .hero-sub b{color:var(--head);}
 .hero-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
 .badge{display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; background:var(--badge-bg); border:1px solid var(--line); font-size:13px; font-weight:600; color:var(--head);}
+.badge-link{font-family:inherit; cursor:pointer; text-align:left; transition:background .15s, border-color .15s, transform .12s, box-shadow .15s;}
+.badge-link:hover{border-color:var(--gold); box-shadow:0 2px 8px rgba(27,42,65,.09); transform:translateY(-1px);}
+.badge-link:active{transform:translateY(0);}
+.badge-link:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
 .section-head{display:flex; align-items:baseline; gap:10px 14px; flex-wrap:wrap; margin:30px 0 12px;}
 .section-head h2{font-family:var(--font-serif); font-size:24px; color:var(--head); margin:0; letter-spacing:-.01em;}
 .section-head p{margin:0; color:var(--muted); font-size:14px;}
@@ -863,17 +867,17 @@ html[data-theme="dark"] .sync-note{color:#EBCF98;}
     <span class="hero-eyebrow">AI 협업 보드 + 목회 비서 · 100% 무료 · PWA 설치형 앱</span>
     <h1 class="hero-title">여러 AI와 함께,<br>글을 <em>이어</em> 완성합니다.</h1>
     <p class="hero-sub">초안 → 비평 → 보완 → 최종 검수. 여덟 가지 프리셋과 여섯 개 AI를 자유롭게 골라 <b>프롬프트를 복사</b>해 AI에 붙여넣고, <b>결과만 다시 붙여넣으면</b> 다음 단계 프롬프트가 저절로 완성됩니다. API 키 0원, 가입 0개.</p>
-    <div class="hero-badges">
-      <span class="badge">✓ 100% 무료 · 복붙 전용</span>
-      <span class="badge">🤖 6개 AI 자유 선택 · 조합 4종</span>
-      <span class="badge">✨ 8종 프리셋 (심방 설교·메모 포함) · 단계별 추천 AI</span>
-      <span class="badge">📲 PC·모바일 앱 설치(PWA) · 오프라인</span>
-      <span class="badge">🔒 내 브라우저에만 저장</span>
-      <span class="badge">🎙️ 강단 프롬프터 · 🧩 스텝별 작성</span>
-      <span class="badge">🎁 파생 콘텐츠 · 🎭 내 페르소나</span>
-      <span class="badge">🧰 목회 비서 — 검색 · 기도 · 연간계획 · 인사 · 녹음 복기 · 주간 체크 · 잠금</span>
-      <span class="badge">🧬 말투 DNA · 📲 PC↔폰 이어쓰기</span>
-      <span class="badge">🌿 눈 편한 3종 테마 (세이지 · 화이트 · 다크)</span>
+    <div class="hero-badges" id="hero-badges" aria-label="주요 기능 바로가기">
+      <button class="badge badge-link" type="button" data-jump="help-usage">✓ 100% 무료 · 복붙 전용</button>
+      <button class="badge badge-link" type="button" data-jump="ai-combo">🤖 6개 AI 자유 선택 · 조합 4종</button>
+      <button class="badge badge-link" type="button" data-jump="presets">✨ 8종 프리셋 (심방 설교·메모 포함) · 단계별 추천 AI</button>
+      <button class="badge badge-link" type="button" data-jump="install">📲 PC·모바일 앱 설치(PWA) · 오프라인</button>
+      <button class="badge badge-link" type="button" data-jump="privacy">🔒 내 브라우저에만 저장</button>
+      <button class="badge badge-link" type="button" data-jump="prompter">🎙️ 강단 프롬프터 · 🧩 스텝별 작성</button>
+      <button class="badge badge-link" type="button" data-jump="persona">🎁 파생 콘텐츠 · 🎭 내 페르소나</button>
+      <button class="badge badge-link" type="button" data-jump="assistant">🧰 목회 비서 — 검색 · 기도 · 연간계획 · 인사 · 녹음 복기 · 주간 체크 · 잠금</button>
+      <button class="badge badge-link" type="button" data-jump="dna">🧬 말투 DNA · 📲 PC↔폰 이어쓰기</button>
+      <button class="badge badge-link" type="button" data-jump="theme">🌿 눈 편한 3종 테마 (세이지 · 화이트 · 다크)</button>
     </div>
   </div>
 
@@ -5178,6 +5182,50 @@ function bindStatic(){
   byId('btn-share-final').addEventListener('click', openShareHelp);
   byId('help-review').addEventListener('click', function(){ closeHelp(); openAssistant('review'); });
   byId('help-weekly').addEventListener('click', function(){ closeHelp(); openAssistant('weekly'); });
+
+  /* v4.4: 홈 배지 10개 원클릭 바로가기 */
+  var hb = byId('hero-badges');
+  if(hb) hb.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-jump]');
+    if(!btn) return;
+    var act = btn.getAttribute('data-jump');
+    if(act === 'presets'){
+      var pg = byId('preset-grid');
+      if(pg) pg.scrollIntoView({ behavior:'smooth', block:'start' });
+    } else if(act === 'ai-combo'){
+      if(state.current){ setView('board'); window.scrollTo({ top:0, behavior:'smooth' }); toast('여기서 담당 AI 6개와 조합 4종을 바로 바꿀 수 있어요.', 'ok'); }
+      else { var pg2 = byId('preset-grid'); if(pg2) pg2.scrollIntoView({ behavior:'smooth', block:'start' }); toast('프리셋을 하나 고르면 AI 6개·조합 4종을 바로 고를 수 있어요.', 'ok'); }
+    } else if(act === 'install'){
+      byId('btn-install').click();
+    } else if(act === 'help-usage'){
+      openHelp();
+    } else if(act === 'privacy'){
+      openHelp();
+      setTimeout(function(){
+        var h = byId('modal-help');
+        if(!h) return;
+        var secs = h.querySelectorAll('.help-sec');
+        for(var i = 0; i < secs.length; i++){
+          if((secs[i].textContent || '').indexOf('개인정보 보호') >= 0){ secs[i].scrollIntoView({ behavior:'smooth', block:'start' }); break; }
+        }
+      }, 60);
+    } else if(act === 'prompter'){
+      if(state.current && (finalValue() || '').trim()){ openPrompter(); }
+      else { var pg3 = byId('preset-grid'); if(pg3) pg3.scrollIntoView({ behavior:'smooth', block:'start' }); toast('설교 원고나 심방 설교 프리셋을 열면 스텝별 작성·강단 프롬프터를 바로 쓸 수 있어요.', 'ok'); }
+    } else if(act === 'persona'){
+      openPersona();
+    } else if(act === 'assistant'){
+      openAssistant('search');
+    } else if(act === 'dna'){
+      openPersona();
+      setTimeout(function(){
+        var d = byId('dna-sec');
+        if(d) d.scrollIntoView({ behavior:'smooth', block:'start' });
+      }, 60);
+    } else if(act === 'theme'){
+      byId('btn-theme').click();
+    }
+  });
 
   /* 확인 모달 */
   byId('confirm-cancel').addEventListener('click', closeConfirm);

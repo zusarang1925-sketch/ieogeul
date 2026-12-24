@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="description" content="이어글 v3.0 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드. 8종 프리셋(심방 설교·메모 포함), 6개 AI 자유 선택, 강단 프롬프터, 스텝별 작성, 파생 콘텐츠, 내 페르소나, PWA 설치형 앱, 모든 내용은 내 브라우저에만 저장.">
 <meta name="theme-color" content="#1B2A41">
-<title>이어글 — 멀티 AI 협업 보드 (v3.0)</title>
+<title>이어글 — 멀티 AI 협업 보드 (v3.1)</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="application-name" content="이어글">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1534,15 +1534,15 @@ var BUILTIN_PRESETS = [
   ]
 },
 {
-  id:'video', name:'동영상 기획·대본', tag:'추천', base:'video',
-  desc:'홍보·행사 결과 보고·숏폼·소개·축하 영상 · 씬별 대본 + AI 생성 프롬프트 + Vrew·Canva 가이드',
+  id:'video', name:'동영상 기획·대본·편집', tag:'추천', base:'video',
+  desc:'홍보·행사 결과 보고·동영상 편집·숏폼·소개·축하 · 30초~10분 씬별 대본 + 편집 순서 + Vrew·Canva 가이드',
   labels:{ title:'영상 제목 / 주제', audience:'타깃 시청자', length:'영상 길이', tone:'톤 / 분위기', extra:'영상 목적' },
-  extraHint:{ values:['홍보 동영상','행사 결과 보고','숏폼(릴스·쇼츠)','교회·단체 소개','축하·인사 영상'] },
+  extraHint:{ values:['홍보 동영상','행사 결과 보고','동영상 편집','숏폼(릴스·쇼츠)','교회·단체 소개','축하·인사 영상'] },
   recommend:{ combo:'balanced', comboName:'균형 3사 (기본)', ai:['gemini','chatgpt','claude','gemini'], reason:'컨셉·씬 대본→길이·누락 검수→감동 문체·연출→촬영·편집 마감', tools:'Vrew · Suno · Canva 연동: 대본·AI 목소리·자동 자막은 Vrew, BGM은 Suno, 썸네일·타이틀 카드는 Canva' },
   notice:'이 프리셋은 기획·컷별 대본·자막·프롬프트를 완성해 드리며, 실제 영상 합성은 Vrew·Canva 등 편집 도구에서 진행합니다. (추천 조합: 제미나이 → 챗GPT → 클로드 → 제미나이 · Vrew·Suno·Canva 연계 안내 포함)',
   hints:{
     audience:['교회 성도','지역 주민·비신자','청년·젊은 층','학부모·어린이','온라인 SNS 시청자'],
-    length:['30초','60초','2분','3~5분'],
+    length:['30초','60초','2분','3분','5분','10분'],
     tone:['단순·간결·명료·쉽게','따뜻하고 감동 있게','유쾌하고 경쾌하게','웅장하고 비전 있게','차분하고 묵상하듯']
   },
   placeholders:{
@@ -1552,7 +1552,8 @@ var BUILTIN_PRESETS = [
     avoid:'예: 사용 허락 없는 음악, 출연 동의 없는 얼굴 클로즈업, 과장된 표현'
   },
   rules:[
-    '영상 길이(30초·60초·2분·3~5분)에 맞춰 씬별 시간(초)을 배분하고, 내레이션은 한국어 약 5자/초(분당 300~330자)를 넘지 않게 쓴다.',
+    '영상 길이(30초·60초·2분·3분·5분·10분)에 맞춰 씬별 시간(초)을 배분하고, 내레이션은 한국어 약 5자/초(분당 300~330자)를 넘지 않게 쓴다.',
+    '동영상 편집 요청일 경우 컷 편집 순서(남길 구간/덜어낼 구간)·자막 포인트·BGM 전환·오디오 정리 순서를 명확한 표로 정리한다.',
     '첫 3초 안에 시선을 붙잡는 훅을 두고, 마지막에 분명한 CTA(행동 유도)를 넣는다.',
     '확인하지 않은 일정·이름·수치·인용은 지어내지 말고 [확인 필요]로 표시한다.',
     '저작권·초상권을 지킨다: 사용 허락된 음원·이미지만 쓰고, 출연 인물의 동의·초상권 주의점을 안내한다.'
@@ -4080,7 +4081,7 @@ function updateInstallUI(){
   if(tryBtn){ tryBtn.hidden = isStandalone(); }
   if(status){
     var s = '오프라인 캐싱(Service Worker): ';
-    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v3.0';
+    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v3.1';
     else if(location.protocol === 'file:') s += '파일(file://)로 열어 꺼짐 — 이 파일 하나로 모든 기능은 그대로 동작합니다.';
     else if(!isSecureForSW()) s += 'HTTPS 주소에서 자동으로 켜져요.';
     else s += '미등록' + (swRegError ? ' (' + swRegError + ')' : '');

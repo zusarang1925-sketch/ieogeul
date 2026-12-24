@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
-<meta name="description" content="이어글 v2.0 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드. 7종 프리셋, 6개 AI 자유 선택, PWA 설치형 앱, API 키 0원, 가입 0개, 모든 내용은 내 브라우저에만 저장.">
+<meta name="description" content="이어글 v3.0 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드. 8종 프리셋(심방 설교·메모 포함), 6개 AI 자유 선택, 강단 프롬프터, 스텝별 작성, 파생 콘텐츠, 내 페르소나, PWA 설치형 앱, 모든 내용은 내 브라우저에만 저장.">
 <meta name="theme-color" content="#1B2A41">
-<title>이어글 — 멀티 AI 협업 보드 (v2.2)</title>
+<title>이어글 — 멀티 AI 협업 보드 (v3.0)</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="application-name" content="이어글">
 <meta name="mobile-web-app-capable" content="yes">
@@ -44,9 +44,9 @@ button, input, select, textarea{font-family:inherit}
 /* ---------- topbar ---------- */
 .topbar{position:sticky; top:0; z-index:60; background:rgba(246,239,225,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
 .topbar-in{max-width:1440px; margin:0 auto; padding:9px 20px; display:flex; align-items:center; gap:10px;}
-.brand{display:flex; align-items:center; gap:10px; background:none; border:0; cursor:pointer; padding:4px 2px; min-height:44px; color:var(--navy);}
+.brand{display:flex; align-items:center; gap:10px; background:none; border:0; cursor:pointer; padding:4px 2px; min-height:44px; color:var(--navy); flex:none;}
 .brand-logo{width:36px; height:36px; flex:none; display:block;}
-.brand-name{font-family:var(--font-serif); font-weight:700; font-size:22px; letter-spacing:.03em; line-height:1;}
+.brand-name{font-family:var(--font-serif); font-weight:700; font-size:22px; letter-spacing:.03em; line-height:1; white-space:nowrap;}
 .brand-sub{font-size:12px; color:var(--muted); border-left:1px solid var(--line-2); padding-left:10px; margin-left:2px; letter-spacing:.02em; white-space:nowrap;}
 .topnav{display:flex; gap:2px; margin-left:12px;}
 .topnav button{appearance:none; border:0; background:transparent; font:inherit; font-size:14.5px; font-weight:600; color:var(--body); padding:8px 13px; border-radius:999px; cursor:pointer; min-height:44px; white-space:nowrap;}
@@ -113,6 +113,7 @@ button, input, select, textarea{font-family:inherit}
 .preset-card[data-accent="seminar"] .preset-ico{background:#3B4C7A;}
 .preset-card[data-accent="design"] .preset-ico{background:#7E4A5C;}
 .preset-card[data-accent="video"] .preset-ico{background:#24525C;}
+.preset-card[data-accent="visit"] .preset-ico{background:#5B4A7A;}
 .preset-rec{display:flex; flex-direction:column; gap:5px; background:var(--paper-2); border:1px solid var(--line); border-radius:11px; padding:8px 10px; margin-top:2px;}
 .preset-rec-row{font-size:12px; font-weight:700; color:var(--navy); line-height:1.45;}
 .preset-rec-row .rec-star{color:var(--gold-ink);}
@@ -158,9 +159,9 @@ button, input, select, textarea{font-family:inherit}
 .field.wide{grid-column:1 / -1;}
 .flabel{font-size:13.5px; font-weight:700; color:var(--navy); display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
 .flabel .opt{font-weight:500; color:var(--muted); font-size:12px;}
-input[type=text], textarea, select{font:inherit; font-size:15.5px; color:var(--ink); background:#FFFEFA; border:1.5px solid var(--line-2); border-radius:12px; padding:11px 13px; width:100%; min-height:46px; transition:border-color .15s, box-shadow .15s;}
+input[type=text], input[type=date], textarea, select{font:inherit; font-size:15.5px; color:var(--ink); background:#FFFEFA; border:1.5px solid var(--line-2); border-radius:12px; padding:11px 13px; width:100%; min-height:46px; transition:border-color .15s, box-shadow .15s;}
 textarea{resize:vertical; line-height:1.65; display:block;}
-input[type=text]:focus, textarea:focus, select:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(194,154,85,.22);}
+input[type=text]:focus, input[type=date]:focus, textarea:focus, select:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(194,154,85,.22);}
 ::placeholder{color:#8E95A3; opacity:1;}
 .hint-chips{display:flex; flex-wrap:wrap; gap:5px;}
 .hint-chip{border:1px solid var(--line); background:var(--paper-2); color:var(--body); font:inherit; font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:999px; cursor:pointer; min-height:34px;}
@@ -366,6 +367,84 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
 .install-live.is-ok{background:var(--ok-soft); color:#1B5A42; border-color:#B7DCC9; font-weight:600;}
 .inst-short{display:none;}
 
+/* ---------- v3: common badge tag ---------- */
+.sw-tag{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.04em; color:var(--gold-ink); background:var(--gold-soft); border:1px solid #E6D3A8; padding:2px 9px; border-radius:999px; margin-bottom:6px;}
+
+/* ---------- v3: step-by-step writing (설교 스텝별 쪼개 쓰기) ---------- */
+.stepwrite-panel{margin-bottom:16px; border-color:#DFC690; background:linear-gradient(180deg,#FFFCF4,#FCF6E8);}
+.sw-head{display:flex; justify-content:space-between; align-items:flex-end; gap:10px 16px; flex-wrap:wrap; margin-bottom:12px;}
+.sw-head h3{font-family:var(--font-serif); font-size:20px; color:var(--navy); margin:0 0 4px;}
+.sw-desc{font-size:13.5px; color:var(--body); margin:0; line-height:1.6; max-width:880px;}
+.sw-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.sw-card{display:flex; flex-direction:column; gap:8px; background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:13px; min-width:0;}
+.sw-card.is-done{border-color:#BFD8C8;}
+.sw-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+.sw-no{width:26px; height:26px; border-radius:50%; background:var(--navy); color:var(--gold-soft); display:grid; place-items:center; font-family:var(--font-serif); font-weight:700; font-size:13.5px; flex:none;}
+.sw-card.is-done .sw-no{background:var(--ok); color:#fff;}
+.sw-name{font-family:var(--font-serif); font-size:17px; font-weight:700; color:var(--navy); margin:0; line-height:1.25;}
+.sw-target{margin-left:auto; font-size:11.5px; font-weight:700; color:var(--gold-ink); background:var(--gold-soft); border-radius:999px; padding:2px 9px; white-space:nowrap;}
+.sw-card .prompt-box summary{min-height:38px;}
+.sw-card .prompt-pre{max-height:180px; font-size:12px;}
+.sw-ta{min-height:130px; font-size:14px; line-height:1.68; background:#FFFEFA; padding:11px 12px;}
+.sw-stats{font-size:12px;}
+.sw-acts{display:flex; flex-wrap:wrap; gap:6px;}
+.sw-acts .btn-copy{width:auto; flex:1 1 150px;}
+
+/* ---------- v3: derivative cards (파생 콘텐츠) ---------- */
+.derive-panel{margin-top:16px;}
+.derive-panel h3{font-family:var(--font-serif); font-size:20px; color:var(--navy); margin:0 0 4px;}
+.derive-panel .panel-head p{font-size:13.5px; color:var(--muted); margin:0 0 12px;}
+.derive-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.derive-card{display:flex; flex-direction:column; gap:8px; background:var(--paper-2); border:1.5px solid var(--line); border-radius:14px; padding:13px; min-width:0;}
+.derive-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.derive-ico{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--navy); color:var(--gold-soft); font-size:17px; flex:none;}
+.derive-name{font-family:var(--font-serif); font-size:16.5px; font-weight:700; color:var(--navy); margin:0; line-height:1.25;}
+.derive-desc{font-size:12.5px; color:var(--muted); margin:0; line-height:1.5;}
+.derive-ta{min-height:100px; font-size:13.5px; line-height:1.65; background:#FFFEFA; padding:10px 11px;}
+.derive-card .prompt-pre{max-height:170px; font-size:12px;}
+.derive-stats{font-size:11.5px;}
+
+/* ---------- v3: persona modal ---------- */
+.persona-list{display:flex; flex-direction:column; gap:8px;}
+.persona-item{display:flex; align-items:flex-start; gap:10px; background:var(--paper-2); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0;}
+.persona-item.is-on{border-color:var(--gold); box-shadow:0 0 0 2px rgba(194,154,85,.14);}
+.persona-item .switch{flex:none; margin-top:2px;}
+.persona-info{flex:1; min-width:0;}
+.persona-name{font-weight:700; color:var(--navy); font-size:14.5px; line-height:1.35; overflow-wrap:anywhere;}
+.persona-meta{font-size:12px; color:var(--muted); line-height:1.5; margin-top:3px; overflow-wrap:anywhere; white-space:pre-line;}
+.persona-acts{display:flex; gap:5px; flex:none; flex-wrap:wrap;}
+.persona-empty{font-size:13px; color:var(--muted); font-style:italic; margin:0;}
+.persona-form{display:flex; flex-direction:column; gap:7px;}
+.persona-form textarea{min-height:58px;}
+.persona-form-acts{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px;}
+.persona-item .switch-txt{font-size:11.5px; font-weight:700; min-width:24px;}
+
+/* ---------- v3: pulpit prompter (강단 프롬프터) ---------- */
+.prompter{position:fixed; inset:0; z-index:300; display:flex; flex-direction:column; background:#101A2B; color:#F4EAD6;
+  --pr-bg:#101A2B; --pr-fg:#F4EAD6; --pr-muted:#BCB29B; --pr-line:rgba(232,215,176,.22); --pr-gold:#E0BE7A; --pr-panel:rgba(255,255,255,.07); --pr-btn:#22314A; --pr-btn-fg:#F4EAD6; --pr-red:#FF7A6B;}
+.prompter.theme-ivory{background:#FBF5E8; color:#1E2A3C;
+  --pr-bg:#FBF5E8; --pr-fg:#1E2A3C; --pr-muted:#5F6B7D; --pr-line:#E2D6BF; --pr-gold:#8A5E1F; --pr-panel:#FFFDF7; --pr-btn:#FFFFFF; --pr-btn-fg:#1E2A3C; --pr-red:#B3261E;}
+.prompter-bar{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:8px 14px; border-bottom:1px solid var(--pr-line); background:var(--pr-panel); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); flex:none;}
+.pr-title{font-family:var(--font-serif); font-weight:700; font-size:15.5px; color:var(--pr-gold); margin-right:4px; white-space:nowrap;}
+.pr-group{display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap;}
+.pr-btn{appearance:none; border:1px solid var(--pr-line); background:var(--pr-btn); color:var(--pr-btn-fg); font:inherit; font-size:13px; font-weight:700; padding:7px 11px; border-radius:10px; min-height:40px; cursor:pointer; white-space:nowrap;}
+.pr-btn:hover{border-color:var(--pr-gold);}
+.pr-btn.is-on{background:var(--pr-gold); color:#1A1408; border-color:var(--pr-gold);}
+.pr-targets{display:inline-flex; gap:4px; flex-wrap:wrap;}
+.pr-target{min-height:36px; padding:5px 9px; font-size:12.5px; border-radius:999px;}
+.pr-px{font-size:12.5px; font-weight:700; min-width:42px; text-align:center; color:var(--pr-muted); font-variant-numeric:tabular-nums;}
+.pr-remain{font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; min-width:76px; text-align:center; color:var(--pr-fg); letter-spacing:.02em;}
+.pr-remain.is-over{color:var(--pr-red);}
+.pr-start{background:var(--pr-gold); color:#1A1408; border-color:var(--pr-gold); min-width:92px;}
+.pr-start:hover{filter:brightness(1.06);}
+.pr-close{margin-left:auto;}
+.prompter-body{flex:1; overflow-y:auto; padding:34px 22px 80px; -webkit-overflow-scrolling:touch; background:var(--pr-bg);}
+.prompter-text{max-width:900px; margin:0 auto;}
+.pr-sermon-title{font-family:var(--font-serif); font-size:1.05em; font-weight:700; color:var(--pr-gold); text-align:center; margin:0 0 1.4em; padding-bottom:.7em; border-bottom:1px solid var(--pr-line);}
+.prompter-text p{margin:0 0 1.15em; line-height:1.95; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:.01em;}
+.prompter-text p:last-child{margin-bottom:0;}
+.pr-empty{color:var(--pr-muted); text-align:center; font-size:1em;}
+
 /* ---------- responsive ---------- */
 @media (max-width:1199px){
   .board-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -407,6 +486,20 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
   .diff-controls select{flex:1; max-width:none;}
   .prompt-box .prompt-pre{max-height:230px;}
   .kakao-banner{text-align:left; padding:8px 14px;}
+  .sw-grid,.derive-grid{grid-template-columns:minmax(0,1fr);}
+  .topbar-in{gap:6px; padding:8px 12px;}
+  .brand{gap:8px;}
+  .brand-name{font-size:20px;}
+  .top-actions{gap:5px;}
+  .top-actions .btn-sm{font-size:11.5px; padding:7px 8px; gap:4px; min-height:40px; border-radius:10px;}
+  .prompter-bar{padding:7px 10px; gap:5px 6px;}
+  .pr-title{font-size:13px;}
+  .pr-btn{font-size:11.5px; padding:6px 8px; min-height:36px;}
+  .pr-target{padding:4px 7px; font-size:11.5px; min-height:34px;}
+  .pr-remain{font-size:14px; min-width:58px;}
+  .pr-px{font-size:11.5px; min-width:36px;}
+  .prompter-body{padding:22px 16px 64px;}
+  .pr-close{margin-left:0;}
 }
 @media (max-width:520px){
   .preset-grid{grid-template-columns:minmax(0,1fr);}
@@ -438,6 +531,7 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
       <button type="button" data-nav="final">최종본</button>
     </nav>
     <div class="top-actions">
+      <button class="btn btn-sm" type="button" id="btn-persona" aria-label="나만의 페르소나 저장함">🎭 <span class="hide-sm">내 </span>페르소나</button>
       <button class="btn btn-sm btn-install" type="button" id="btn-install" aria-label="앱으로 설치하기">📲 <span class="inst-full">앱으로 설치하기</span><span class="inst-short">앱 설치</span></button>
       <button class="btn btn-sm" type="button" id="btn-help"><span class="hide-sm">도움말·</span>백업</button>
     </div>
@@ -452,19 +546,21 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
   <div class="hero">
     <span class="hero-eyebrow">AI 협업 보드 · 100% 무료 · PWA 설치형 앱</span>
     <h1 class="hero-title">여러 AI와 함께,<br>글을 <em>이어</em> 완성합니다.</h1>
-    <p class="hero-sub">초안 → 비평 → 보완 → 최종 검수. 일곱 가지 프리셋과 여섯 개 AI를 자유롭게 골라 <b>프롬프트를 복사</b>해 AI에 붙여넣고, <b>결과만 다시 붙여넣으면</b> 다음 단계 프롬프트가 저절로 완성됩니다. API 키 0원, 가입 0개.</p>
+    <p class="hero-sub">초안 → 비평 → 보완 → 최종 검수. 여덟 가지 프리셋과 여섯 개 AI를 자유롭게 골라 <b>프롬프트를 복사</b>해 AI에 붙여넣고, <b>결과만 다시 붙여넣으면</b> 다음 단계 프롬프트가 저절로 완성됩니다. API 키 0원, 가입 0개.</p>
     <div class="hero-badges">
       <span class="badge">✓ 100% 무료 · 복붙 전용</span>
       <span class="badge">🤖 6개 AI 자유 선택 · 조합 4종</span>
-      <span class="badge">✨ 7종 프리셋 · 단계별 추천 AI</span>
+      <span class="badge">✨ 8종 프리셋 (심방 설교·메모 포함) · 단계별 추천 AI</span>
       <span class="badge">📲 PC·모바일 앱 설치(PWA) · 오프라인</span>
       <span class="badge">🔒 내 브라우저에만 저장</span>
+      <span class="badge">🎙️ 강단 프롬프터 · 🧩 스텝별 작성</span>
+      <span class="badge">🎁 파생 콘텐츠 · 🎭 내 페르소나</span>
     </div>
   </div>
 
   <div class="section-head">
     <h2>어떤 글을 쓸까요?</h2>
-    <p>프리셋 7종 — 각 카드에 최고의 AI 조합과 한 줄 이유, 외부 제작 도구 팁을 준비했어요.</p>
+    <p>프리셋 8종 — 각 카드에 최고의 AI 조합과 한 줄 이유, 외부 제작 도구 팁을 준비했어요.</p>
   </div>
   <div class="preset-grid" id="preset-grid"></div>
 
@@ -484,7 +580,7 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
       <li><b>복사 → AI → 붙여넣기</b> — 보드 위 <b>AI 조합 원클릭</b>(균형 3사·설교·신학 강화·리서치·강의형·단일 AI 집중)을 고르고, 각 카드의 금색 ‘프롬프트 복사’ → AI 창에 붙여넣기 → 결과만 붙여넣기. 최종본은 복사·.md·.txt로 내보내요</li>
     </ol>
   </div>
-  <footer class="site-foot">이어글 v2.0 · PWA 설치형 앱 · 모든 내용은 이 브라우저에만 저장됩니다 · 외부 서버 없음<br>💡 카카오톡에서 열었다면 오른쪽 위 ⋯ → ‘다른 브라우저로 열기’가 안전해요 · 앱은 오른쪽 위 <b>📲 앱으로 설치하기</b></footer>
+  <footer class="site-foot">이어글 v3.0 · PWA 설치형 앱 · 모든 내용은 이 브라우저에만 저장됩니다 · 외부 서버 없음<br>💡 카카오톡에서 열었다면 오른쪽 위 ⋯ → ‘다른 브라우저로 열기’가 안전해요 · 앱은 오른쪽 위 <b>📲 앱으로 설치하기</b></footer>
 </section>
 
 <!-- ===== INPUT ===== -->
@@ -545,6 +641,10 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
         <span class="flabel"><span id="label-title">주제 / 제목</span> <span class="opt">가장 중요해요</span></span>
         <input type="text" id="in-title" autocomplete="off" spellcheck="false">
       </label>
+      <div class="field" id="field-visitDate" hidden>
+        <label class="flabel" for="in-visitDate" id="label-visitDate">심방 날짜</label>
+        <input type="date" id="in-visitDate">
+      </div>
       <div class="field" id="field-extra" hidden>
         <label class="flabel" for="in-extra" id="label-extra">추가 항목</label>
         <input type="text" id="in-extra" autocomplete="off">
@@ -567,15 +667,15 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
         <div class="hint-chips" id="hint-tone"></div>
       </div>
       <label class="field" for="in-refs">
-        <span class="flabel">참고자료 <span class="opt">성경 본문 · 자료 · 링크 (선택)</span></span>
+        <span class="flabel"><span id="label-refs">참고자료</span> <span class="opt" id="opt-refs">성경 본문 · 자료 · 링크 (선택)</span></span>
         <input type="text" id="in-refs" autocomplete="off">
       </label>
       <label class="field wide" for="in-points">
-        <span class="flabel">본문 / 핵심 포인트 <span class="opt">줄바꿈으로 나눠도 좋아요</span></span>
+        <span class="flabel"><span id="label-points">본문 / 핵심 포인트</span> <span class="opt">줄바꿈으로 나눠도 좋아요</span></span>
         <textarea id="in-points" rows="4"></textarea>
       </label>
       <label class="field wide" for="in-avoid">
-        <span class="flabel">제외 / 주의사항 <span class="opt">피하고 싶은 표현, 다루지 말아야 할 것</span></span>
+        <span class="flabel"><span id="label-avoid">제외 / 주의사항</span> <span class="opt">피하고 싶은 표현, 다루지 말아야 할 것</span></span>
         <textarea id="in-avoid" rows="2"></textarea>
       </label>
     </div>
@@ -627,6 +727,20 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
     <p class="guide-warn">⚠️ 프롬프트 원문을 결과 칸에 잘못 붙여넣는 실수가 잦아요. 복사는 ① 금색 버튼으로, 결과 칸에는 <b>AI가 답한 내용만</b> 넣어 주세요. 잘못 넣으면 앱이 바로 부드럽게 알려 드립니다.</p>
   </div>
 
+  <div class="panel stepwrite-panel" id="stepwrite-panel" hidden>
+    <div class="sw-head">
+      <div>
+        <span class="sw-tag">🧩 스텝별 쪼개 쓰기 · 설교 전용</span>
+        <h3>긴 설교(35·50분)는 5단계로 나눠 쓰세요</h3>
+        <p class="sw-desc">서론 → 본론 1 → 본론 2 → 본론 3 → 결론 + 기도문. 각 칸의 <b>맞춤 프롬프트에는 희망 분량 배분과 앞 섹션 요약이 자동으로</b> 들어갑니다. 다 쓰면 <b>🔗 5단계 최종 합본해서 최종본으로 보내기</b>로 한 번에 합쳐 최종본 화면에 넣습니다. (모든 내용은 이 브라우저에만 저장)</p>
+      </div>
+      <div class="sw-head-actions">
+        <button class="btn btn-gold" type="button" id="btn-sw-merge">🔗 5단계 최종 합본해서 최종본으로 보내기</button>
+      </div>
+    </div>
+    <div class="sw-grid" id="sw-grid"></div>
+  </div>
+
   <div class="combo-bar" id="combo-bar">
     <div class="combo-head">
       <h3 class="combo-title">🤖 AI 조합 원클릭</h3>
@@ -663,6 +777,7 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
       <p class="vh-sub">④ 최종 검수 결과가 여기에 자동으로 들어옵니다. 자유롭게 고친 뒤 복사하거나 .md · .txt로 내보내세요.</p>
     </div>
     <div class="head-actions">
+      <button class="btn btn-primary" type="button" id="btn-prompter">🎙️ 강단 프롬프터로 보기</button>
       <button class="btn" type="button" id="btn-load-step4">④ 결과에서 불러오기</button>
       <button class="btn btn-gold" type="button" id="btn-copy-final">📋 전체 복사</button>
       <button class="btn" type="button" id="btn-dl-md">⬇ .md</button>
@@ -692,6 +807,15 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
     <div class="diff-summary" id="diff-summary"></div>
     <div class="diff-legend"><span><span class="lg-del">삭제된 부분</span> 취소선</span><span><span class="lg-ins">추가된 부분</span> 밑줄</span></div>
     <div class="diff-body" id="diff-body"><p class="diff-empty">‘비교하기’를 누르면 두 버전의 차이가 여기에 표시됩니다.</p></div>
+  </div>
+
+  <div class="panel derive-panel" id="derive-panel">
+    <div class="panel-head">
+      <span class="sw-tag">🎁 파생 콘텐츠 만들기</span>
+      <h3>최종본 하나로 찬양·주보·목장·쇼츠까지</h3>
+      <p>현재 최종본 원고가 자동으로 들어간 전용 프롬프트를 복사해 AI에 붙여넣고, 결과를 아래 칸에 붙여넣어 두세요. 붙여넣은 결과는 <b>이 브라우저(localStorage)에만</b> 저장됩니다.</p>
+    </div>
+    <div class="derive-grid" id="derive-grid"></div>
   </div>
 
   <div class="panel export-panel">
@@ -724,10 +848,28 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
     <section class="help-sec">
       <h3>3줄 사용법</h3>
       <ol>
-        <li><b>프리셋 선택 → 재료 입력</b>: 7종 프리셋 중 고르고 주제와 핵심 포인트를 적으면 4단계 프롬프트가 바로 만들어집니다. 희망 분량은 빠른 칩을 누르거나 직접 입력해도 됩니다.</li>
+        <li><b>프리셋 선택 → 재료 입력</b>: 8종 프리셋 중 고르고 주제와 핵심 포인트를 적으면 4단계 프롬프트가 바로 만들어집니다. 희망 분량은 빠른 칩을 누르거나 직접 입력해도 됩니다. (심방 설교·메모는 심방 날짜·대상·본문·메모를 적고 바로 읽을 심방 설교와 기도문을 받을 수 있어요.)</li>
         <li><b>AI 조합 고르기 → 프롬프트 복사 → AI → 결과 붙여넣기</b>: 보드 위 ‘🤖 AI 조합 원클릭’으로 담당 AI를 정하거나 카드마다 드롭다운으로 바꿉니다. 카드의 금색 ‘📋 프롬프트 복사’를 누르고 AI 창에 붙여넣은 뒤, <b>AI가 답한 결과만</b> 같은 카드의 ‘결과 붙여넣기’ 칸에 넣습니다.</li>
         <li><b>②③④ 반복 → 최종본</b>: 다음 단계 프롬프트는 앞 단계 결과를 자동으로 이어받습니다. 최종본은 복사·.md·.txt로 내보내세요.</li>
       </ol>
+    </section>
+
+    <section class="help-sec">
+      <h3>🔒 개인정보 보호 — 모든 내용은 본인 기기 브라우저에만</h3>
+      <p><b>원고·페르소나·스텝별 초안·파생 콘텐츠 등 모든 사용자 작성 내용은 오직 본인 기기 브라우저(localStorage)에만 저장</b>되며, 외부 서버나 GitHub 등 어디로도 전송되지 않습니다. 앱에 강한 CSP(<code>connect-src 'none'</code>)를 적용해 네트워크 전송을 원천 차단했고, 외부 스크립트·폰트·CDN·분석 도구도 쓰지 않습니다.</p>
+    </section>
+
+    <section class="help-sec">
+      <h3>✨ v3.0 새 기능 한눈에 보기</h3>
+      <ul>
+        <li><b>🎙️ 강단 프롬프터</b> — 최종본 화면의 ‘🎙️ 강단 프롬프터로 보기’를 누르면 풀스크린 프롬프터가 열립니다. 글씨 크기(A−/A+, 20~48px), 다크 강단/아이보리 테마, 설교 타이머(목표 10/20/35/50분 또는 재료에 적은 분 자동 인식, 초과 시 붉은색 표시), <kbd>Esc</kbd>로 닫기.</li>
+        <li><b>🧩 스텝별 쪼개 쓰기</b> — 설교 보드 상단에서 서론 → 본론 1 → 본론 2 → 본론 3 → 결론 + 기도문을 나눠 쓰고, ‘🔗 5단계 최종 합본해서 최종본으로 보내기’로 한 번에 합칩니다. 각 칸의 프롬프트에 앞 섹션 요약과 분량 목표가 자동으로 들어갑니다.</li>
+        <li><b>🎁 파생 콘텐츠 만들기</b> — 최종본 화면 하단에서 찬양(복음성가) 4곡 추천 · 주보용 3줄 요약 · 목장 나눔 질문 4개 · 1분 쇼츠 대본의 전용 프롬프트를 복사하고 결과를 보관할 수 있습니다.</li>
+        <li><b>🎭 나만의 페르소나 저장함</b> — 나만의 역할·관점·말투를 여러 개 저장하고 ON/OFF로 고르면, 켜진 페르소나가 ①~④ 모든 단계 프롬프트와 스텝별 작성 프롬프트 맨 위에 자동으로 들어갑니다.</li>
+      </ul>
+      <div class="export-grid">
+        <button class="btn btn-primary" id="help-persona" type="button">🎭 내 페르소나 열기</button>
+      </div>
     </section>
 
     <section class="help-sec">
@@ -814,6 +956,42 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
   </div>
 </div>
 
+<!-- persona modal -->
+<div class="modal-back" id="modal-persona" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="persona-title">
+    <div class="modal-top">
+      <h2 id="persona-title">🎭 나만의 페르소나 저장함</h2>
+      <button class="icon-btn" id="persona-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="confirm-msg" style="margin-top:2px">나만의 역할·관점·말투를 여러 개 저장해 두고 <b>ON</b> 한 페르소나는 ①~④ 모든 단계 프롬프트와 스텝별 작성 프롬프트 <b>맨 위에 자동으로</b> 들어갑니다. 저장한 페르소나는 <b>오직 이 브라우저(localStorage)에만</b> 저장되며 외부로 전송되지 않습니다.</p>
+    <section class="help-sec">
+      <h3>저장된 페르소나</h3>
+      <div class="persona-list" id="persona-list"></div>
+    </section>
+    <section class="help-sec">
+      <h3 id="persona-form-title">새 페르소나 추가</h3>
+      <div class="persona-form">
+        <label class="flabel" for="pf-name">이름 <span class="opt">예: 따뜻한 목회자, 까다로운 편집자</span></label>
+        <input type="text" id="pf-name" autocomplete="off" maxlength="40" placeholder="페르소나 이름">
+        <label class="flabel" for="pf-role">역할</label>
+        <textarea id="pf-role" rows="2" placeholder="예: 30년 경력의 설교 작가 목회자"></textarea>
+        <label class="flabel" for="pf-view">관점</label>
+        <textarea id="pf-view" rows="2" placeholder="예: 성경 본문과 성도들의 일상 삶을 연결하는 목회적 관점"></textarea>
+        <label class="flabel" for="pf-tone">말투</label>
+        <textarea id="pf-tone" rows="2" placeholder="예: 구어체로 쉽고 따뜻하게, 과장 없이 담백하게"></textarea>
+        <div class="persona-form-acts">
+          <button class="btn btn-primary" type="button" id="pf-save">💾 저장</button>
+          <button class="btn" type="button" id="pf-cancel" hidden>편집 취소</button>
+          <span class="plan-note" id="pf-note">이름과 내용을 적고 저장하면 목록에 추가됩니다.</span>
+        </div>
+      </div>
+    </section>
+    <div class="modal-foot">
+      <button class="btn btn-primary" id="persona-ok" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- confirm modal -->
 <div class="modal-back" id="modal-confirm" hidden>
   <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
@@ -828,18 +1006,43 @@ kbd{font-family:inherit; background:var(--ivory-2); border-radius:5px; padding:0
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- pulpit prompter overlay -->
+<div class="prompter" id="prompter" hidden role="dialog" aria-modal="true" aria-label="강단 프롬프터">
+  <div class="prompter-bar">
+    <span class="pr-title">🎙️ 강단 프롬프터</span>
+    <span class="pr-group">
+      <button class="pr-btn" type="button" id="pr-font-down" aria-label="글씨 작게">A−</button>
+      <span class="pr-px" id="pr-font-px">32px</span>
+      <button class="pr-btn" type="button" id="pr-font-up" aria-label="글씨 크게">A+</button>
+    </span>
+    <button class="pr-btn" type="button" id="pr-theme-toggle" aria-pressed="false">🌙 다크 강단 모드</button>
+    <span class="pr-group">
+      <span class="pr-targets" id="pr-targets" role="group" aria-label="목표 시간"></span>
+      <span class="pr-remain" id="pr-remain">20:00</span>
+      <button class="pr-btn pr-start" type="button" id="pr-start">▶ 시작</button>
+      <button class="pr-btn" type="button" id="pr-reset">↺ 초기화</button>
+    </span>
+    <button class="pr-btn pr-close" type="button" id="pr-close" aria-label="프롬프터 닫기">✕ 닫기</button>
+  </div>
+  <div class="prompter-body" id="prompter-body" tabindex="0">
+    <div class="prompter-text" id="prompter-text"></div>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
 
 /* ============================================================
-   이어글 v2.0 — 멀티 AI 협업 보드 · PWA 설치형 앱 (단일 정적 HTML)
+   이어글 v3.0 — 멀티 AI 협업 보드 · PWA 설치형 앱 (단일 정적 HTML)
    외부 요청 없음 · API 키 없음 · localStorage에만 저장
-   프리셋 7종 · AI 6개 자유 선택 · 조합 4종 · 0단계 기획 도우미
+   프리셋 8종 · AI 6개 자유 선택 · 조합 4종 · 0단계 기획 도우미
+   강단 프롬프터 · 설교 스텝별 작성 · 파생 콘텐츠 · 나만의 페르소나 · 심방 설교·메모
    ============================================================ */
 
-var STORE_KEY = 'ieogeul.v2';
-var LEGACY_KEYS = ['ieogeul.v1'];
+var STORE_KEY = 'ieogeul.v3';
+var LEGACY_KEYS = ['ieogeul.v2', 'ieogeul.v1'];
+var DEFAULT_PERSONA_TOGGLE = false;
 var AI = {
   gemini:     { name:'제미나이',    url:'https://gemini.google.com/app' },
   chatgpt:    { name:'챗GPT',      url:'https://chatgpt.com/' },
@@ -878,9 +1081,9 @@ var THEOLOGY_CHECKS = [
 ];
 var CIRC = ['①','②','③','④'];
 var STEP_TITLES_DEFAULT = ['초안','비평·오류 검수','보완','최종 검수'];
-var PRESET_ORDER = ['sermon','seminar','design','blog','plan','sns','video'];
+var PRESET_ORDER = ['sermon','seminar','design','blog','plan','sns','video','visit'];
 
-/* ---------- 내장 프리셋 7종 ---------- */
+/* ---------- 내장 프리셋 8종 ---------- */
 var BUILTIN_PRESETS = [
 {
   id:'sermon', name:'설교 원고', tag:'추천', base:'sermon',
@@ -1404,6 +1607,86 @@ var BUILTIN_PRESETS = [
       ],
       output:'최종본(최종 대본표 + 제작 체크리스트 + 썸네일 문구 3안 + Vrew·CapCut·Canva 가이드)만 출력한다.' }
   ]
+},
+{
+  id:'visit', name:'심방 설교·메모', tag:'추천', base:'visit',
+  desc:'심방 날짜·대상·본문·메모 기록 · 5/10/15분 짧은 심방 설교 · 상황별 맞춤 기도문 · 찬송 2곡 추천',
+  labels:{ title:'심방 설교 제목 / 주제', audience:'심방 대상', length:'희망 분량 · 낭독 시간', tone:'톤 / 문체', refs:'성경 본문', points:'심방 내용 · 기도 제목 메모', avoid:'제외 / 주의사항', visitDate:'심방 날짜' },
+  recommend:{ combo:'balanced', comboName:'균형 3사 (기본)', ai:['gemini','chatgpt','claude','gemini'], reason:'따뜻한 위로·민감한 표현 검수·부드러운 기도문', tools:'' },
+  notice:'🔒 심방 기록과 메모는 본인 기기 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다. AI에 복사해 보낼 때는 실명 대신 이니셜·별칭 사용을 권합니다.',
+  hints:{
+    audience:['병상·환우','새가족','가정·이사','장례·위로','청년·직장','어르신','사업장·개업','기도·상담'],
+    length:['5분(약 1,400자)','10분(약 2,800자)','15분(약 4,200자)'],
+    tone:['구어체, 단순·간결·명료·쉽게','구어체, 따뜻하고 위로가 깊게','차분하고 평안하게','소망과 담대함으로']
+  },
+  placeholders:{
+    title:'예: “주님이 함께하십니다” — 병상에서 드리는 짧은 말씀',
+    points:'예: 심방한 상황과 분위기, 나눈 이야기, 환우·가족의 상태(실명 대신 이니셜), 기도 제목, 전할 위로의 말',
+    refs:'예: 시편 23편 (개역개정), 이사야 41:10',
+    avoid:'예: “왜 이런 일이” 같은 추궁, 인과응보식 표현, 성급한 단정, 실명·연락처·병명 등 개인정보'
+  },
+  rules:[
+    '성경 인용은 개역개정을 그대로 쓰고, 인용한 책·장·절을 함께 밝힌다.',
+    '성경 본문의 문맥(전후 문단과 저자의 의도) 안에서 위로와 소망을 전한다.',
+    '확인하지 않은 통계·일화·출처는 지어내지 않는다.',
+    '아픔과 슬픔을 서둘러 넘기지 않고, 함께 슬퍼하고 함께 소망하는 목회적 어조를 지킨다.',
+    '실명·연락처·주소·병명 같은 개인정보는 쓰지 않는다(메모에 있으면 이니셜·별칭으로 바꾼다).'
+  ],
+  steps:[
+    { ai:'gemini', title:'초안',
+      recReason:'본문 묵상과 따뜻한 위로의 초안 쓰기에 강해요',
+      roleName:'심방을 섬기는 개혁주의 목회자·설교 작가',
+      roleDesc:'짧은 심방 설교(안부 도입–짧은 본문 묵상–상황별 기도문–찬송 2곡)를 성도에게 말하듯 씁니다.',
+      task:'주어진 심방 날짜·대상·상황 메모와 성경 본문으로 5~15분 분량의 짧은 심방 설교 초안을 완성해 주세요. ① 따뜻한 안부 도입(심방 자리에서 건네는 첫 인사) ② 짧은 본문 묵상(성경 구절 → 위로와 복음의 메시지) ③ 상황(병상·새가족·장례·위로 등)에 맞춘 부드러운 적용 ④ 상황별 맞춤 기도문 ⑤ 함께 부를 추천 찬송가/복음성가 2곡(곡 제목·추천 이유·부를 때의 한마디). 구어체로, 바로 읽어도 자연스럽게 써 주세요.',
+      checklist:[
+        '본문 문맥 안에서 위로와 소망을 전한다.',
+        '성경 인용은 개역개정 원문 그대로, 책·장·절을 함께 적는다.',
+        '대상의 상황(아픔·슬픔·기쁨·새 출발)에 맞는 말로 다가간다.',
+        '희망 분량(낭독 시간)에 맞춘다.',
+        '개인정보(실명·연락처·병명)를 쓰지 않는다.'
+      ],
+      output:'심방 설교 초안을 “제목 → 안부 도입 → 본문 묵상 → 적용 → 기도문 → 추천 찬송 2곡” 순서의 소제목과 함께 출력한다.' },
+    { ai:'chatgpt', title:'비평·오류 검수',
+      recReason:'아픈 분·유족에게 상처 될 표현을 꼼꼼히 짚는 데 강해요',
+      roleName:'까다로운 목회·신학 편집자',
+      roleDesc:'심방 대상의 마음에 상처가 될 수 있는 표현과 신학적 오해, 개인정보 노출을 꼼꼼히 비평합니다.',
+      task:'아래 초안을 다음 기준으로 비평해 주세요: ① 아픈 분·유족·새가족에게 상처가 될 수 있는 단정적 표현·추궁·인과응보식 오해 ② 신학·성경 인용 오류 ③ 본문 문맥을 벗어난 적용 ④ 개인정보 노출(실명·연락처·주소·병명) ⑤ 구어체 문체와 분량 ⑥ 기도문과 찬송 추천의 적절성. 고칠 부분은 원문을 짧게 인용해 위치를 알려 주세요.',
+      checklist:[
+        '아픔·슬픔을 가볍게 여기거나 성급하게 결론짓는 표현은 없는가?',
+        '“벌을 받았다” 같은 인과응보식 오해가 없는가?',
+        '성경 인용의 책·장·절과 개역개정 문구가 정확한가?',
+        '개인정보(실명·연락처·병명)가 노출되지 않았는가?',
+        '예상 낭독 시간이 희망 분량에 맞는가?',
+        '찬송/복음성가 2곡이 실제 존재하는 곡이고 상황에 어울리는가?'
+      ],
+      output:'① 잘된 점(3줄 이내) ② 반드시 고칠 점(원문 인용 + 고칠 방향) ③ 다듬으면 좋을 점 ④ 기도문·찬송 점검. 고쳐 쓴 원고 전체는 출력하지 않는다.' },
+    { ai:'claude', title:'보완',
+      recReason:'가장 따뜻하고 진심 어린 한국어 문체에 강해요',
+      roleName:'심방 설교를 다듬는 목회자·설교 작가',
+      roleDesc:'비평을 검토해 타당한 지적을 모두 반영하고, 가장 따뜻하고 진심 어린 목회자 구어체로 다시 씁니다.',
+      task:'① 초안과 ② 비평을 함께 놓고, 타당한 지적은 모두 반영해 심방 설교 원고 전체를 다시 완성해 주세요. 가장 따뜻하고 진심 어린 목회자 구어체로 다듬고, 상황별 기도문을 자연스럽게 이어 주세요. 추천 찬송가/복음성가 2곡도 상황에 맞게 다시 골라 주세요. 비평에 대한 변명이나 목록은 쓰지 마세요.',
+      checklist:[
+        '비평의 “반드시 고칠 점”을 모두 반영했는가?',
+        '성경 인용은 개역개정 원문과 책·장·절을 다시 확인했는가?',
+        '따뜻하고 진심 어린 구어체로 자연스럽게 읽히는가?',
+        '기도문이 대상의 상황에 맞게 자연스러운가?',
+        '개인정보가 들어가지 않았는가?'
+      ],
+      output:'보완된 심방 설교 원고 전체만 출력한다(제목 + 안부 도입 + 본문 묵상 + 적용 + 기도문 + 추천 찬송 2곡).' },
+    { ai:'gemini', title:'최종 검수',
+      recReason:'긴 원고 전수 검수와 일관성 점검에 강해요',
+      roleName:'최종 교정자',
+      roleDesc:'보완 원고를 전수 확인해 인용·오탈자·분량·찬송 추천을 고친 최종본을 냅니다. 이 최종본은 강단 프롬프터로 바로 읽을 수 있습니다.',
+      task:'③ 보완 원고를 전수 검수해 주세요. 개역개정 인용, 오탈자, 어색한 구어체, 신학적 오해 소지, 분량 초과, 상황에 맞지 않는 표현, 찬송 추천 2곡(실제 곡 제목인지)을 고친 최종본 전문을 출력해 주세요. 원고 끝에 “추천 찬송” 2곡을 정리하고, 바로 읽어도 자연스럽게 다듬어 주세요.',
+      checklist:[
+        '성경 인용과 출처가 모두 정확한가?',
+        '오탈자·띄어쓰기·문장 부호가 바른가?',
+        '상황과 분량에 맞고, 소리 내어 읽었을 때 자연스러운가?',
+        '개인정보(실명·연락처·병명)가 없는가?',
+        '추천 찬송 2곡이 실제 곡이고 적절한가?'
+      ],
+      output:'최종본 전문만 출력한다. 변경 사항 목록이나 설명은 덧붙이지 않는다.' }
+  ]
 }
 ];
 
@@ -1415,12 +1698,13 @@ var PRESET_ICONS = {
   seminar:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h5M7 12h8"/></svg>',
   design:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-4.5-4.5L7 20"/><path d="M3 17l4-4 3 3"/></svg>',
   video:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5.5-3v9l-5.5-3z"/><path d="M6.5 10.5l4 1.5-4 1.5z" fill="currentColor" stroke="none"/></svg>',
+  visit:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M12 16.8c-1.8-1.4-3-2.3-3-3.7a1.7 1.7 0 0 1 3-.9 1.7 1.7 0 0 1 3 .9c0 1.4-1.2 2.3-3 3.7z"/></svg>',
   default:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>'
 };
 var CHEVRON_SVG = '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* ---------- 상태 ---------- */
-var state = { current:null, projects:[], customPresets:[] };
+var state = { current:null, projects:[], customPresets:[], personas:defaultPersonas() };
 var currentView = 'home';
 var liveTab = 0;
 var cardRefs = [];
@@ -1431,6 +1715,54 @@ var saveTimer = null;
 var storageWarned = false;
 var confirmCb = null;
 var toastTimer = null;
+/* v3 */
+var swRefs = [];
+var swProjectId = null;
+var swPresetId = null;
+var deriveRefs = [];
+var editPersonaId = null;
+var prState = { open:false, fontSize:32, theme:'dark', targets:[], targetMin:20, remaining:1200, running:false, endAt:0, timerId:null };
+
+/* ---------- 나만의 페르소나 ---------- */
+function defaultPersonas(){
+  return [{
+    id:'persona-default',
+    name:'목회자·작가 기본 템플릿',
+    role:'목회자이자 따뜻한 글쓴이',
+    view:'성경 본문과 성도들의 삶을 연결하는 목회적 관점',
+    tone:'구어체로 쉽고 따뜻하게, 과장 없이 담백하게',
+    active:DEFAULT_PERSONA_TOGGLE
+  }];
+}
+function normalizePersona(p){
+  return {
+    id:(typeof p.id === 'string' && p.id) ? p.id : 'persona-' + uid(),
+    name:String(p.name || '이름 없는 페르소나').slice(0, 40),
+    role:String(p.role || '').slice(0, 300),
+    view:String(p.view || '').slice(0, 300),
+    tone:String(p.tone || '').slice(0, 300),
+    active:!!p.active
+  };
+}
+function activePersonas(){
+  return (state.personas || []).filter(function(p){
+    return p && p.active && (((p.role || '').trim()) || ((p.view || '').trim()) || ((p.tone || '').trim()));
+  });
+}
+function personaBlockLines(){
+  var list = activePersonas();
+  if(!list.length) return [];
+  var L = [];
+  L.push('■ 나만의 페르소나 (아래 역할·관점·말투를 최우선으로 반영해 주세요)');
+  list.forEach(function(p, idx){
+    L.push((idx + 1) + '. ' + (p.name || ('페르소나 ' + (idx + 1))));
+    if((p.role || '').trim()) L.push('   · 역할: ' + p.role.trim().replace(/\n+/g, ' / '));
+    if((p.view || '').trim()) L.push('   · 관점: ' + p.view.trim().replace(/\n+/g, ' / '));
+    if((p.tone || '').trim()) L.push('   · 말투: ' + p.tone.trim().replace(/\n+/g, ' / '));
+  });
+  L.push('');
+  return L;
+}
 
 function byId(id){ return document.getElementById(id); }
 function el(tag, cls, text){
@@ -1444,7 +1776,7 @@ function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36
 /* ---------- 저장 ---------- */
 function persist(){
   try{
-    localStorage.setItem(STORE_KEY, JSON.stringify({ v:2, savedAt:Date.now(), current:state.current, projects:state.projects, customPresets:state.customPresets }));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ v:3, savedAt:Date.now(), current:state.current, projects:state.projects, customPresets:state.customPresets, personas:state.personas }));
   }catch(e){
     if(!storageWarned){ storageWarned = true; toast('브라우저 저장 공간이 부족하거나 막혀 있어요. [도움말·백업]에서 JSON 백업을 꼭 남겨 주세요.', 'err'); }
   }
@@ -1477,7 +1809,7 @@ function loadStore(){
         }
       }
     }
-    if(!d || typeof d !== 'object') return;
+    if(!d || typeof d !== 'object'){ if(!state.personas || !state.personas.length) state.personas = defaultPersonas(); return; }
     if(Array.isArray(d.projects)){
       state.projects = d.projects.filter(function(p){ return p && typeof p === 'object'; }).slice(0,15).map(normalizeProject);
     }
@@ -1487,7 +1819,12 @@ function loadStore(){
     if(d.current && typeof d.current === 'object'){
       state.current = normalizeProject(d.current);
     }
-    if(fromLegacy) persist(); /* v1에서 이어받은 경우 v2 저장소로 저장 */
+    if(Array.isArray(d.personas)){
+      state.personas = d.personas.filter(function(p){ return p && typeof p === 'object'; }).map(normalizePersona);
+    } else if(!state.personas || !state.personas.length){
+      state.personas = defaultPersonas();
+    }
+    if(fromLegacy) persist(); /* v1·v2에서 이어받은 경우 v3 저장소로 저장 */
   }catch(e){ /* 손상된 저장값은 무시 */ }
 }
 
@@ -1553,20 +1890,30 @@ function normalizePreset(raw){
 
 /* ---------- 프로젝트 모델 ---------- */
 function emptyPlan(){ return { passage:'', result:'', pickTitle:'', pickTopic:'' }; }
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function isVisitPreset(p){ return !!(p && (p.id === 'visit' || p.base === 'visit')); }
 function newCurrent(presetId){
   var p = getPreset(presetId);
+  var inp = { title:'', audience:'', length:'', tone:'', refs:'', points:'', avoid:'', extra:'', visitDate:'' };
+  if(isVisitPreset(p)) inp.visitDate = todayStr();
   return {
     id:uid(), presetId:p.id, createdAt:Date.now(), updatedAt:Date.now(),
-    inputs:{ title:'', audience:'', length:'', tone:'', refs:'', points:'', avoid:'', extra:'' },
+    inputs:inp,
     steps:p.steps.map(function(s){ return { ai:s.ai, result:'', committed:'', snapshots:[], refine:true }; }),
     focus:'',
     plan:emptyPlan(),
+    stepWrite:['','','','',''],
+    derive:emptyDerive(),
     finalText:'', finalTouched:false
   };
 }
+function emptyDerive(){ return { hymn:'', bulletin:'', group:'', shorts:'' }; }
 function normalizeProject(raw){
   var p = getPreset(raw && raw.presetId);
-  var inp = Object.assign({ title:'', audience:'', length:'', tone:'', refs:'', points:'', avoid:'', extra:'' }, (raw && raw.inputs) || {});
+  var inp = Object.assign({ title:'', audience:'', length:'', tone:'', refs:'', points:'', avoid:'', extra:'', visitDate:'' }, (raw && raw.inputs) || {});
   Object.keys(inp).forEach(function(k){ if(typeof inp[k] !== 'string') inp[k] = (inp[k] == null ? '' : String(inp[k])); });
   var rawSteps = (raw && Array.isArray(raw.steps)) ? raw.steps : [];
   var steps = [0,1,2,3].map(function(i){
@@ -1586,6 +1933,11 @@ function normalizeProject(raw){
     pickTitle: typeof rp.pickTitle === 'string' ? rp.pickTitle : '',
     pickTopic: typeof rp.pickTopic === 'string' ? rp.pickTopic : ''
   };
+  var swRaw = (raw && Array.isArray(raw.stepWrite)) ? raw.stepWrite : [];
+  var stepWrite = [0,1,2,3,4].map(function(i){ return typeof swRaw[i] === 'string' ? swRaw[i] : ''; });
+  var dvRaw = (raw && raw.derive && typeof raw.derive === 'object') ? raw.derive : {};
+  var derive = emptyDerive();
+  ['hymn','bulletin','group','shorts'].forEach(function(k){ derive[k] = typeof dvRaw[k] === 'string' ? dvRaw[k] : ''; });
   return {
     id: (raw && typeof raw.id === 'string' && raw.id) ? raw.id : uid(),
     presetId: p.id,
@@ -1595,6 +1947,8 @@ function normalizeProject(raw){
     steps: steps,
     focus: (raw && raw.focus === 'theology') ? 'theology' : '',
     plan: plan,
+    stepWrite: stepWrite,
+    derive: derive,
     finalText: typeof (raw && raw.finalText) === 'string' ? raw.finalText : '',
     finalTouched: !!(raw && raw.finalTouched)
   };
@@ -1605,6 +1959,8 @@ function hasContent(c){
   for(var i=0;i<keys.length;i++){ if((c.inputs[keys[i]] || '').trim()) return true; }
   for(var j=0;j<c.steps.length;j++){ if((c.steps[j].result || '').trim()) return true; }
   if(c.plan && ((c.plan.passage || '').trim() || (c.plan.result || '').trim())) return true;
+  if(c.stepWrite && c.stepWrite.some(function(t){ return (t || '').trim(); })) return true;
+  if(c.derive && Object.keys(c.derive).some(function(k){ return (c.derive[k] || '').trim(); })) return true;
   if((c.finalText || '').trim()) return true;
   return false;
 }
@@ -1652,6 +2008,8 @@ function buildPrompt(i){
   var inp = cur.inputs;
   var lb = p.labels || {};
   var L = [];
+  var pblock = personaBlockLines();
+  if(pblock.length) L = L.concat(pblock);
   L.push('■ 역할');
   L.push('너는 ' + step.roleName + '이다. ' + step.roleDesc);
   L.push('');
@@ -1660,16 +2018,17 @@ function buildPrompt(i){
   L.push('');
   L.push('■ 작품 정보 — ' + p.name);
   L.push(promptLine(lb.title || '주제/제목', inp.title, '(아직 입력 전 — 비어 있으면 먼저 주제를 정해 주세요)'));
+  if((inp.visitDate || '').trim()) L.push(promptLine(lb.visitDate || '심방 날짜', inp.visitDate));
   if(lb.extra || (inp.extra || '').trim()) L.push(promptLine(lb.extra || '추가 항목', inp.extra));
   L.push(promptLine(lb.audience || '대상(청중)', inp.audience));
   L.push(promptLine(lb.length || '희망 분량', inp.length));
   L.push(promptLine(lb.tone || '톤/문체', inp.tone));
-  if((inp.refs || '').trim()) L.push(promptLine('참고자료', inp.refs));
+  if((inp.refs || '').trim()) L.push(promptLine(lb.refs || '참고자료', inp.refs));
   if((inp.points || '').trim()){
-    L.push('· 본문/핵심 포인트:');
+    L.push('· ' + (lb.points || '본문/핵심 포인트') + ':');
     L.push(indentBlock(inp.points.trim()));
   } else {
-    L.push('· 본문/핵심 포인트: (아직 입력 전)');
+    L.push('· ' + (lb.points || '본문/핵심 포인트') + ': (아직 입력 전)');
   }
   L.push(promptLine('제외/주의사항', inp.avoid, '(없음)'));
   L.push('');
@@ -1710,6 +2069,8 @@ function buildPlanPrompt(){
   var tone = (inp.tone || '').trim() || '(아직 입력 전)';
   var avoid = (inp.avoid || '').trim() || '(없음)';
   var L = [];
+  var pblock = personaBlockLines();
+  if(pblock.length) L = L.concat(pblock);
   L.push('■ 역할');
   L.push('너는 개혁주의 신학자이자 설교 기획자이다. 성경 본문을 문맥 안에서 읽고, 성도에게 와닿는 설교의 방향을 잡아 준다.');
   L.push('');
@@ -2006,12 +2367,22 @@ function renderRecent(){
     var card = el('div', 'recent-card' + (item.cur ? ' is-current' : ''));
     if(item.cur) card.appendChild(el('span', 'recent-tag', '작업 중'));
     var info = el('div', 'recent-info');
-    var title = (p.inputs.title || '').trim() || (preset.name + ' · 제목 없음');
+    var title = (p.inputs.title || '').trim() || (preset.name + (isVisitPreset(preset) ? ' · ' + ((p.inputs.visitDate || '').trim() || '날짜 미입력') : ' · 제목 없음'));
     var lastLen = 0;
     for(var i = p.steps.length - 1; i >= 0; i--){
       if((p.steps[i].result || '').trim()){ lastLen = p.steps[i].result.replace(/\s/g, '').length; break; }
     }
-    var meta = preset.name + ' · ' + fmtWhen(p.updatedAt) + (lastLen ? ' · 본문 ' + lastLen.toLocaleString() + '자' : '');
+    var meta;
+    if(isVisitPreset(preset)){
+      var vi = p.inputs || {};
+      var bits = [];
+      bits.push('심방 날짜 ' + ((vi.visitDate || '').trim() || '미입력'));
+      bits.push('대상 ' + ((vi.audience || '').trim() || '미입력'));
+      bits.push('본문 ' + ((vi.refs || '').trim() ? previewText(vi.refs.trim(), 26) : '미입력'));
+      meta = bits.join(' · ') + ' · ' + fmtWhen(p.updatedAt) + (lastLen ? ' · 원고 ' + lastLen.toLocaleString() + '자' : '');
+    } else {
+      meta = preset.name + ' · ' + fmtWhen(p.updatedAt) + (lastLen ? ' · 본문 ' + lastLen.toLocaleString() + '자' : '');
+    }
     info.appendChild(el('div', 'recent-title', title));
     info.appendChild(el('div', 'recent-meta', meta));
     var acts = el('div', 'recent-acts');
@@ -2051,7 +2422,7 @@ function openProject(item){
 }
 
 /* ---------- 재료 입력 ---------- */
-var INPUT_IDS = { title:'in-title', audience:'in-audience', length:'in-length', tone:'in-tone', refs:'in-refs', points:'in-points', avoid:'in-avoid', extra:'in-extra' };
+var INPUT_IDS = { title:'in-title', audience:'in-audience', length:'in-length', tone:'in-tone', refs:'in-refs', points:'in-points', avoid:'in-avoid', extra:'in-extra', visitDate:'in-visitDate' };
 
 function renderInput(){
   var cur = state.current; if(!cur) return;
@@ -2069,6 +2440,15 @@ function renderInput(){
   byId('label-audience').textContent = lb.audience || '대상 (청중)';
   byId('label-length').textContent = lb.length || '희망 분량';
   byId('label-tone').textContent = lb.tone || '톤 / 문체';
+  byId('label-refs').textContent = lb.refs || '참고자료';
+  byId('opt-refs').textContent = lb.refs ? '책·장·절 (선택)' : '성경 본문 · 자료 · 링크 (선택)';
+  byId('label-points').textContent = lb.points || '본문 / 핵심 포인트';
+  byId('label-avoid').textContent = lb.avoid || '제외 / 주의사항';
+  var showVisit = isVisitPreset(p);
+  byId('field-visitDate').hidden = !showVisit;
+  if(showVisit){
+    byId('label-visitDate').textContent = lb.visitDate || '심방 날짜';
+  }
   var showExtra = !!(p.extraHint && p.extraHint.values && p.extraHint.values.length);
   byId('field-extra').hidden = !showExtra;
   if(showExtra){
@@ -2300,6 +2680,8 @@ function onInputsChanged(){
   if(boardProjectId === state.current.id && cardRefs.length){
     cardRefs.forEach(function(r){ updatePrompt(r.i); });
   }
+  if(currentView === 'board'){ updateStepWritePrompts(); }
+  if(currentView === 'final'){ updateDerivePreviews(); }
   scheduleSave();
 }
 
@@ -2611,6 +2993,7 @@ function renderBoard(){
   byId('board-title').textContent = p.name + ' · ' + ((cur.inputs.title || '').trim() || '제목 없음');
   renderComboBar();
   updateStatuses();
+  renderStepWrite();
 }
 
 function updatePrompt(i){
@@ -2703,6 +3086,7 @@ function renderSnaps(i){
     b.type = 'button';
     b.title = '이전 결과로 되돌리기';
     b.setAttribute('aria-label', '이전 결과로 되돌리기: ' + previewText(s.text, 16));
+    b.addEventListener('mousedown', function(e){ e.preventDefault(); }); /* 클릭 전에 결과 칸이 blur돼 목록이 새로 그려지는 것을 막는다 */
     b.addEventListener('click', function(){ restoreSnap(i, idx); });
     list.appendChild(b);
   });
@@ -2749,6 +3133,7 @@ function renderFinal(){
   byId('btn-load-step4').disabled = !s4;
   populateDiffSelects(p);
   renderDiff();
+  renderDerive();
 }
 function updateFinalStats(){
   var ft = finalValue();
@@ -2870,6 +3255,647 @@ function renderDiff(){
   body.appendChild(frag);
 }
 
+/* ============================================================
+   v3.0 — 분량 파싱 · 스텝별 작성 · 파생 콘텐츠 · 강단 프롬프터 · 페르소나 UI
+   ============================================================ */
+
+function parseLengthTarget(lengthStr){
+  var s = String(lengthStr || '').trim();
+  var minutes = null, chars = null, explicit = false;
+  var hm = s.match(/(\d+(?:\.\d+)?)\s*시간/);
+  if(hm){ minutes = Math.round(parseFloat(hm[1]) * 60); explicit = true; }
+  var mm = s.match(/(\d+(?:\.\d+)?)\s*분/);
+  if(mm){ minutes = (minutes || 0) + Math.round(parseFloat(mm[1])); explicit = true; }
+  var cm = s.match(/([\d,]+)\s*자/);
+  if(cm){ chars = parseInt(cm[1].replace(/,/g, ''), 10) || null; if(chars) explicit = true; }
+  if(!chars && minutes) chars = minutes * 300;
+  if(!minutes && chars) minutes = Math.round(chars / 300);
+  if(!chars) chars = 6000;
+  if(!minutes) minutes = 20;
+  return { minutes:minutes, chars:chars, explicit:explicit };
+}
+
+/* ---------- 🧩 설교 스텝별 쪼개 쓰기 (5단계) ---------- */
+var SW_SECTIONS = [
+  { name:'서론', ratio:0.10,
+    task:'설교의 서론 부분을 씁니다. 청중의 삶과 만나는 도입(질문·일상의 사례·본문 제시)으로 시작해, 오늘 이 본문을 왜 함께 봐야 하는지 자연스럽게 이끌어 주세요. 설교 제목과 본문을 밝히고 본론으로 넘어가는 다리를 놓습니다.',
+    rules:[
+      '서론은 전체의 10% 안팎으로 짧게 쓴다.',
+      '청중의 삶과 만나는 도입(질문·사례·본문 제시)으로 시작한다.',
+      '설교 제목과 성경 본문을 밝히고 본론으로 넘어가는 다리를 놓는다.'
+    ],
+    output:'‘서론’ 본문만 출력한다. 맨 위에 설교 제목 한 줄과 성경 본문 표시를 써도 좋다. 인사말·설명·다른 섹션은 쓰지 않는다.' },
+  { name:'본론 1', ratio:0.25,
+    task:'설교의 본론 1(첫째 대지)을 씁니다. 본문의 첫째 흐름을 문맥 안에서 주해하고, 원어·배경 설명은 꼭 필요한 만큼만 쉽게 풀어, 성도의 삶에 적용하는 이야기까지 이어 주세요. 이 대지를 한 줄 소제목으로 붙여 주세요.',
+    rules:[
+      '본문의 문맥(전후 문단·저자 의도) 안에서 주해하고 적용한다.',
+      '소제목을 한 줄 붙이고, 성경 인용은 개역개정 원문 그대로 책·장·절과 함께 적는다.',
+      '전문 용어는 풀어서 쉬운 말로 설명한다.'
+    ],
+    output:'‘본론 1’ 본문만 출력한다. 첫 줄에 한 줄 소제목, 이어서 문단으로 쓴다. 인사말·설명·다른 섹션은 쓰지 않는다.' },
+  { name:'본론 2', ratio:0.25,
+    task:'설교의 본론 2(둘째 대지)를 씁니다. 앞 부분과 겹치지 않게 둘째 흐름을 주해하고, 예수 그리스도와 복음의 빛에서 의미와 적용을 풀어 주세요. 이 대지를 한 줄 소제목으로 붙여 주세요.',
+    rules:[
+      '본론 1과 같은 이야기·문장을 반복하지 않는다.',
+      '본문의 둘째 흐름을 문맥 안에서 해석하고, 복음(그리스도) 중심으로 적용한다.',
+      '소제목을 한 줄 붙이고, 성경 인용은 개역개정 원문 그대로 책·장·절과 함께 적는다.'
+    ],
+    output:'‘본론 2’ 본문만 출력한다. 첫 줄에 한 줄 소제목, 이어서 문단으로 쓴다. 인사말·설명·다른 섹션은 쓰지 않는다.' },
+  { name:'본론 3', ratio:0.25,
+    task:'설교의 본론 3(셋째 대지)을 씁니다. 셋째 흐름을 주해하고, 오늘 우리의 삶과 공동체에 어떻게 적용되는지 구체적으로 풀어 주세요. 이 대지를 한 줄 소제목으로 붙여 주세요.',
+    rules:[
+      '앞의 두 대지와 겹치지 않게 셋째 흐름에 집중한다.',
+      '적용을 구체적인 삶의 자리(가정·일터·교회·이웃)까지 이어 준다.',
+      '소제목을 한 줄 붙이고, 성경 인용은 개역개정 원문 그대로 책·장·절과 함께 적는다.'
+    ],
+    output:'‘본론 3’ 본문만 출력한다. 첫 줄에 한 줄 소제목, 이어서 문단으로 쓴다. 인사말·설명·다른 섹션은 쓰지 않는다.' },
+  { name:'결론 + 기도문', ratio:0.15,
+    task:'설교의 결론과 마침 기도문을 씁니다. 앞의 세 흐름을 한 줄로 묶어 복음의 소망과 오늘의 도전으로 마무리하고, 이어서 성도가 함께 “아멘”으로 마칠 수 있는 따뜻하고 담백한 기도문(5~8문장)을 써 주세요.',
+    rules:[
+      '결론은 앞의 흐름을 짧게 묶어 복음의 소망과 오늘의 도전으로 마무리한다.',
+      '기도문은 “하나님,”으로 시작해 “예수님의 이름으로 기도합니다. 아멘.”으로 끝낸다.',
+      '기도문은 5~8문장으로, 성도가 함께 “아멘”으로 마칠 수 있게 담백하게 쓴다.'
+    ],
+    output:'‘결론’ 본문에 이어 ‘기도문’을 출력한다. 두 부분에 각각 “결론”, “기도문” 소제목을 붙인다. 인사말·설명 없이 결과물만 출력한다.' }
+];
+
+function excerptText(text, maxLen){
+  var t = String(text || '').trim();
+  maxLen = maxLen || 700;
+  if(t.length <= maxLen) return t;
+  var head = t.slice(0, Math.floor(maxLen * 0.55));
+  var tail = t.slice(-Math.floor(maxLen * 0.4));
+  return head + '\n…(중략)…\n' + tail;
+}
+function swTargets(){
+  var cur = state.current;
+  var tgt = parseLengthTarget(cur ? (cur.inputs.length || '') : '');
+  return SW_SECTIONS.map(function(sec){
+    var min = Math.max(1, Math.round(tgt.minutes * sec.ratio));
+    var chars = Math.round(tgt.chars * sec.ratio / 10) * 10;
+    return { min:min, chars:chars, total:tgt };
+  });
+}
+function buildStepWritePrompt(si){
+  var cur = state.current; if(!cur) return '';
+  var p = getPreset(cur.presetId);
+  var inp = cur.inputs || {};
+  var lb = p.labels || {};
+  var sec = SW_SECTIONS[si];
+  if(!sec) return '';
+  var t = swTargets()[si];
+  var L = [];
+  var pblock = personaBlockLines();
+  if(pblock.length) L = L.concat(pblock);
+  L.push('■ 역할');
+  L.push('너는 ' + p.steps[0].roleName + '이다. ' + p.steps[0].roleDesc);
+  L.push('');
+  L.push('■ 이번에 할 일 (스텝별 쪼개 쓰기 · 5단계 중 ' + (si + 1) + '단계 · ' + sec.name + ')');
+  L.push(sec.task);
+  L.push('');
+  L.push('※ 전체 설교 중 이번에는 ‘' + sec.name + '’ 부분만 씁니다. 앞뒤의 다른 부분은 쓰지 말고, 이미 쓴 앞 섹션의 흐름을 이어받아 자연스럽게 연결해 주세요.');
+  L.push('');
+  L.push('■ 설교 정보 — ' + p.name);
+  L.push(promptLine(lb.title || '주제/제목', inp.title, '(아직 입력 전 — 비어 있으면 먼저 주제를 정해 주세요)'));
+  L.push(promptLine(lb.audience || '대상(청중)', inp.audience));
+  L.push(promptLine(lb.length || '희망 분량', inp.length));
+  L.push(promptLine(lb.tone || '톤/문체', inp.tone));
+  if((inp.refs || '').trim()) L.push(promptLine('성경 본문 · 참고자료', inp.refs));
+  if((inp.points || '').trim()){
+    L.push('· 본문/핵심 포인트:');
+    L.push(indentBlock(inp.points.trim()));
+  } else {
+    L.push('· 본문/핵심 포인트: (아직 입력 전)');
+  }
+  L.push(promptLine('제외/주의사항', inp.avoid, '(없음)'));
+  L.push('');
+  L.push('■ 분량 목표 (자동 계산 · 낭독 300자/분 기준)');
+  L.push('· 전체 목표: 약 ' + t.total.minutes + '분 · 약 ' + t.total.chars.toLocaleString() + '자(공백 제외)' + (t.total.explicit ? '' : ' — 재료에 분량이 비어 있어 기본 20분 기준으로 계산'));
+  L.push('· 이번 ‘' + sec.name + '’ 목표: 약 ' + t.min + '분 · 약 ' + t.chars.toLocaleString() + '자 (전체의 ' + Math.round(sec.ratio * 100) + '%)');
+  if(si > 0){
+    var prevChars = 0;
+    for(var k = 0; k < si; k++){ prevChars += (cur.stepWrite[k] || '').replace(/\s/g, '').length; }
+    var prevNames = SW_SECTIONS.slice(0, si).map(function(s){ return s.name; }).join(' → ');
+    L.push('· 앞 섹션(' + prevNames + ') 누적 분량: 약 ' + prevChars.toLocaleString() + '자' + (prevChars ? ' (낭독 ' + readingTime(prevChars) + ')' : ' (아직 비어 있음)'));
+  }
+  L.push('');
+  if(si > 0){
+    var prevText = (cur.stepWrite[si - 1] || '').trim();
+    L.push('■ 앞 섹션 요약 (직전 ‘' + SW_SECTIONS[si - 1].name + '’ 결과 발췌 — 중복을 피하고 이어서 쓰세요)');
+    L.push('━━━ ‘' + SW_SECTIONS[si - 1].name + '’ 발췌 시작 ━━━');
+    L.push(prevText ? excerptText(prevText, 700) : '(아직 ‘' + SW_SECTIONS[si - 1].name + '’이 비어 있습니다. 결과를 넣으면 이 자리에 자동으로 들어갑니다.)');
+    L.push('━━━ ‘' + SW_SECTIONS[si - 1].name + '’ 발췌 끝 ━━━');
+    L.push('');
+  }
+  L.push('■ 반드시 지킬 것');
+  var rules = (p.rules || []).concat(sec.rules || []).concat([
+    '이번에는 ‘' + sec.name + '’ 부분만 출력하고, 다른 섹션 내용은 쓰지 않는다.',
+    '앞 섹션과 같은 이야기·문장을 반복하지 않는다.',
+    '성도에게 말하듯 구어체로, 문단을 나눠 읽기 쉽게 쓴다.'
+  ]);
+  rules.forEach(function(r, k){ L.push((k + 1) + '. ' + r); });
+  L.push('');
+  L.push('■ 출력 형식');
+  L.push(sec.output);
+  L.push('- 인사말·자기소개·"네, 알겠습니다" 같은 서두와 "도움이 되었길 바랍니다" 같은 결어, 변경 설명 없이 결과물만 출력한다.');
+  return L.join('\n');
+}
+function createSwCard(sec, i){
+  var card = el('article', 'sw-card');
+  card.dataset.sw = i;
+  var top = el('div', 'sw-top');
+  top.appendChild(el('span', 'sw-no', String(i + 1)));
+  top.appendChild(el('h4', 'sw-name', sec.name));
+  var target = el('span', 'sw-target', '');
+  top.appendChild(target);
+  var det = el('details', 'prompt-box'); det.open = false;
+  var sum = el('summary');
+  var sm = el('span'); sm.appendChild(document.createTextNode('프롬프트 원문 보기 ')); sm.appendChild(el('span', 'sum-sub', '(복사용 — 결과 칸에 붙여넣지 마세요)'));
+  sum.appendChild(sm);
+  var count = el('span', 'prompt-count', '0자'); sum.appendChild(count);
+  var chev = el('span'); chev.innerHTML = CHEVRON_SVG; sum.appendChild(chev);
+  var pre = el('pre', 'prompt-pre'); pre.tabIndex = 0;
+  det.appendChild(sum); det.appendChild(pre);
+  var acts = el('div', 'sw-acts');
+  var copyBtn = el('button', 'btn btn-gold btn-copy sw-copy', '📋 프롬프트 복사'); copyBtn.type = 'button';
+  acts.appendChild(copyBtn);
+  var lab = el('label', 'paste-label'); lab.htmlFor = 'sw-res-' + i;
+  lab.appendChild(el('span', null, '결과 붙여넣기'));
+  lab.appendChild(el('span', 'sub', 'AI 답만 — 이 섹션 결과만'));
+  var ta = el('textarea', 'result-area sw-ta'); ta.id = 'sw-res-' + i; ta.rows = 6;
+  ta.setAttribute('aria-label', sec.name + ' 결과 붙여넣기');
+  var stats = el('div', 'stats sw-stats');
+  var s1 = el('span', 'st-chars'), s2 = el('span', 'st-nospace'), s3 = el('span', 'st-time');
+  stats.appendChild(s1); stats.appendChild(s2); stats.appendChild(s3);
+  card.appendChild(top); card.appendChild(det); card.appendChild(acts); card.appendChild(lab); card.appendChild(ta); card.appendChild(stats);
+  var ref = { i:i, card:card, pre:pre, count:count, target:target, ta:ta, s1:s1, s2:s2, s3:s3 };
+  copyBtn.addEventListener('click', function(){
+    if(!state.current) return;
+    copyText(buildStepWritePrompt(i)).then(function(ok){
+      toast(ok ? '‘' + sec.name + '’ 프롬프트를 복사했어요. AI에 붙여넣어 주세요.' : '복사에 실패했어요. 프롬프트 원문을 길게 눌러 직접 복사해 주세요.', ok ? 'ok' : 'err');
+    });
+  });
+  ta.addEventListener('input', function(){
+    if(!state.current) return;
+    state.current.stepWrite[i] = ta.value;
+    updateStepWriteCards();
+    scheduleSave();
+  });
+  return ref;
+}
+function buildSwCards(){
+  var grid = byId('sw-grid'); if(!grid) return [];
+  grid.textContent = '';
+  return SW_SECTIONS.map(function(sec, i){
+    var r = createSwCard(sec, i);
+    grid.appendChild(r.card);
+    return r;
+  });
+}
+function updateStepWriteCards(){
+  if(!state.current || !swRefs.length) return;
+  var tg = swTargets();
+  swRefs.forEach(function(ref){
+    var txt = buildStepWritePrompt(ref.i);
+    ref.pre.textContent = txt;
+    ref.count.textContent = txt.length.toLocaleString() + '자';
+    var val = state.current.stepWrite[ref.i] || '';
+    var t = tg[ref.i];
+    ref.target.textContent = '목표 약 ' + t.min + '분 · ' + t.chars.toLocaleString() + '자';
+    fillStats(ref.s1, ref.s2, ref.s3, val);
+    ref.card.classList.toggle('is-done', !!val.trim());
+    if(ref.ta.value !== val) ref.ta.value = val;
+  });
+}
+function updateStepWritePrompts(){ updateStepWriteCards(); }
+function renderStepWrite(){
+  var panel = byId('stepwrite-panel'); if(!panel) return;
+  var cur = state.current;
+  if(!cur){ panel.hidden = true; return; }
+  var p = getPreset(cur.presetId);
+  var show = (p.base === 'sermon');
+  panel.hidden = !show;
+  if(!show) return;
+  if(swProjectId !== cur.id || swPresetId !== p.id || swRefs.length !== SW_SECTIONS.length){
+    swRefs = buildSwCards();
+    swProjectId = cur.id;
+    swPresetId = p.id;
+  }
+  updateStepWriteCards();
+}
+function mergeStepWrite(){
+  var cur = state.current; if(!cur) return;
+  var parts = [];
+  SW_SECTIONS.forEach(function(sec, i){
+    var t = (cur.stepWrite[i] || '').trim();
+    if(t) parts.push(sec.name + '\n\n' + t);
+  });
+  if(!parts.length){ toast('스텝별 칸이 모두 비어 있어요. 먼저 섹션을 하나 이상 써 주세요.', 'err'); return; }
+  var merged = parts.join('\n\n');
+  var doMerge = function(){
+    cur.finalText = merged;
+    cur.finalTouched = true;
+    saveNow();
+    finalProjectId = null;
+    showView('final');
+    toast('5단계 합본을 최종본으로 보냈어요. 최종본 화면에서 확인하세요.', 'ok');
+  };
+  if(cur.finalTouched && (cur.finalText || '').trim() && cur.finalText.trim() !== merged.trim()){
+    askConfirm('최종본 덮어쓰기', '최종본에 이미 편집한 내용이 있어요. 스텝별 합본으로 덮어쓸까요? 되돌릴 수 없어요.', '덮어쓰기', doMerge);
+    return;
+  }
+  doMerge();
+}
+
+/* ---------- 🎁 설교 파생 콘텐츠 4종 ---------- */
+var DERIVES = [
+  { key:'hymn', ico:'🎵', name:'찬양(복음성가) 4곡 추천', desc:'설교 주제·본문에 어울리는 복음성가 4곡과 예배 흐름별 활용',
+    role:'예배 음악을 섬기는 찬양 사역자이자 예배 기획자',
+    roleDesc:'설교의 주제와 성경 본문에 맞는 찬양을 골라 예배의 흐름 속에 배치합니다.',
+    task:'아래 설교 최종본의 주제·성경 본문·메시지에 어울리는 찬양(복음성가) 4곡을 추천해 주세요. 예배 흐름(예배 전 묵상 → 예배 중 찬양 → 설교 직전 → 설교 후 결단·파송)에 따라 곡을 배치하고, 각 곡마다 ① 곡 제목 ② 가수·작곡가(확실한 경우만) ③ 이 설교와 어울리는 이유 ④ 부르기 좋은 상황·순서 ⑤ 추천 절(1절·후렴 등)을 적어 주세요.',
+    rules:[
+      '실제로 존재하는 곡만 추천하고, 확실하지 않은 곡·작곡가·가사는 지어내지 않는다.',
+      '가사나 악보를 길게 인용하지 않는다(저작권).',
+      '곡 제목은 정확히 적고, 확실하지 않으면 [확인 필요]로 표시한다.',
+      '설교의 주제·본문에 맞는 곡을 우선하고, 한국 교회에서 널리 불리는 복음성가 위주로 제안한다.'
+    ],
+    output:'표(순서 | 곡 제목 | 가수·작곡가 | 어울리는 이유 | 추천 상황) 4줄 + 예배 흐름에 맞춘 한 줄 코멘트.' },
+  { key:'bulletin', ico:'📰', name:'주보용 3줄 요약', desc:'주보에 그대로 실을 수 있는 3줄 요약',
+    role:'교회 주보를 만드는 주보 편집자',
+    roleDesc:'긴 설교 원고를 주보에 실을 짧고 따뜻한 문장으로 다듬습니다.',
+    task:'아래 설교 최종본을 주보에 그대로 실을 수 있는 3줄 요약으로 정리해 주세요. ① 이번 주 설교의 핵심 ② 성경 본문이 말하는 중심 ③ 성도가 이번 주에 기억할 한 가지 적용이 각각 한 줄에 드러나게 써 주세요. 맨 위에 설교 제목과 성경 본문을 한 줄로 적어 주세요.',
+    rules:[
+      '설교 원고에 없는 내용을 더하지 않는다.',
+      '각 줄은 40자 안팎, 최대 60자로 한눈에 읽히게 쓴다.',
+      '성경 구절을 직접 인용할 때는 개역개정 원문 그대로 짧게 쓴다.',
+      '광고·과장 표현과 불필요한 문장 부호는 쓰지 않는다.'
+    ],
+    output:'제목·본문 한 줄 → 번호 1~3줄 요약. 설명 없이 결과만 출력한다.' },
+  { key:'group', ico:'🤝', name:'목장(소그룹) 나눔 질문 4개', desc:'관찰 → 이해 → 적용 → 나눔·기도 순서의 열린 질문',
+    role:'목장·소그룹을 섬기는 인도자',
+    roleDesc:'설교를 듣고 함께 나눌 수 있는 열린 질문을 만듭니다.',
+    task:'아래 설교 최종본을 바탕으로 목장(소그룹) 모임에서 함께 나눌 질문 4개를 만들어 주세요. ① 본문 관찰(무엇을 말하는가) ② 의미 이해(무엇을 뜻하는가) ③ 삶의 적용(오늘 어떻게 살 것인가) ④ 나눔·기도(서로를 위해 무엇을 나누고 기도할까) 순서로, 답을 정해 두지 않은 열린 질문으로 써 주세요. 각 질문 아래에는 인도자를 위한 한 줄 안내를 붙여 주세요.',
+    rules:[
+      '예/아니오로 답이 끝나지 않는 열린 질문으로 쓴다.',
+      '성경 본문을 문맥 밖으로 끌어내지 않는다.',
+      '개인 정보나 민감한 사생활을 캐묻는 질문은 넣지 않는다.',
+      '초신자와 오래된 성도 모두 부담 없이 나눌 수 있는 쉬운 말로 쓴다.'
+    ],
+    output:'[1단계 관찰] [2단계 이해] [3단계 적용] [4단계 나눔·기도] 4문항 + 각 문항 아래 한 줄 인도자 안내 + 마무리 기도 제목 한 줄.' },
+  { key:'shorts', ico:'🎬', name:'1분 쇼츠 대본', desc:'세로 영상 1분 대본 — 타임코드·내레이션·자막',
+    role:'1분 쇼츠·릴스 대본 작가',
+    roleDesc:'긴 설교를 1분 세로 영상으로 다시 씁니다.',
+    task:'아래 설교 최종본을 세로 영상(쇼츠·릴스) 1분 대본으로 바꿔 주세요. 첫 3초에 시선을 끄는 훅 → 핵심 메시지 한 가지 → 성경 구절 한 줄 → 시청자에게 건네는 한 문장의 결단·초대 → 짧은 마무리 순으로, 0~60초 타임코드와 장면(무엇을 보여 줄지), 내레이션(말할 문장), 화면 자막(짧은 글)을 표로 적어 주세요. 전체 내레이션은 250~300자 안팎으로 말하기 편하게 써 주세요.',
+    rules:[
+      '성경 구절은 개역개정 원문 그대로, 책·장·절을 밝힌다.',
+      '원고에 없는 사실·통계·일화를 지어내지 않는다.',
+      '과장·자극적 표현 없이 따뜻하고 담백하게 쓴다.',
+      '총 길이 60초 이내, 장면 5~7개로 나눈다.'
+    ],
+    output:'표(타임 | 장면·화면 | 내레이션 | 화면 자막) → 마지막에 영상 제목 3안과 해시태그 3개 제안.' }
+];
+
+function buildDerivePrompt(key){
+  var cur = state.current; if(!cur) return '';
+  var def = DERIVES.filter(function(d){ return d.key === key; })[0];
+  if(!def) return '';
+  var inp = cur.inputs || {};
+  var lb = getPreset(cur.presetId).labels || {};
+  var finalTxt = finalValue().trim();
+  var L = [];
+  var pblock = personaBlockLines();
+  if(pblock.length) L = L.concat(pblock);
+  L.push('■ 역할');
+  L.push('너는 ' + def.role + '이다. ' + def.roleDesc);
+  L.push('');
+  L.push('■ 이번에 할 일 (' + def.name + ')');
+  L.push(def.task);
+  L.push('');
+  L.push('■ 설교 정보');
+  L.push(promptLine(lb.title || '주제/제목', inp.title));
+  L.push(promptLine('대상(청중)', inp.audience));
+  L.push(promptLine('설교 분량', inp.length));
+  L.push(promptLine(lb.tone || '톤/문체', inp.tone));
+  if((inp.refs || '').trim()) L.push(promptLine('성경 본문 · 참고자료', inp.refs));
+  if((inp.points || '').trim()){ L.push('· 본문/핵심 포인트:'); L.push(indentBlock(inp.points.trim())); }
+  L.push('');
+  L.push('■ 설교 최종본 원고');
+  L.push('━━━ 최종본 시작 ━━━');
+  L.push(finalTxt || '(아직 최종본이 비어 있습니다. 위 설교 정보를 바탕으로 작성해 주세요.)');
+  L.push('━━━ 최종본 끝 ━━━');
+  L.push('');
+  L.push('■ 반드시 지킬 것');
+  (def.rules || []).forEach(function(r, k){ L.push((k + 1) + '. ' + r); });
+  L.push('');
+  L.push('■ 출력 형식');
+  L.push(def.output);
+  L.push('- 인사말·자기소개·"네, 알겠습니다" 같은 서두와 "도움이 되었길 바랍니다" 같은 결어, 변경 설명 없이 결과물만 출력한다.');
+  return L.join('\n');
+}
+function updateDeriveStatsRow(s1, s2, text){
+  var st = statsOf(text || '');
+  s1.textContent = ''; s1.appendChild(el('b', null, st.chars.toLocaleString())); s1.appendChild(document.createTextNode('자'));
+  s2.textContent = ''; s2.appendChild(el('b', null, st.noSpace.toLocaleString())); s2.appendChild(document.createTextNode('자 (공백 제외)'));
+}
+function buildDeriveCards(){
+  var grid = byId('derive-grid'); if(!grid) return;
+  grid.textContent = '';
+  deriveRefs = DERIVES.map(function(def){
+    var card = el('article', 'derive-card'); card.dataset.derive = def.key;
+    var top = el('div', 'derive-top');
+    top.appendChild(el('span', 'derive-ico', def.ico));
+    top.appendChild(el('h4', 'derive-name', def.name));
+    var desc = el('p', 'derive-desc', def.desc);
+    var det = el('details', 'prompt-box'); det.open = false;
+    var sum = el('summary');
+    var sm = el('span'); sm.appendChild(document.createTextNode('프롬프트 원문 보기 ')); sm.appendChild(el('span', 'sum-sub', '(최종본 자동 포함 — 결과 칸에 붙여넣지 마세요)'));
+    sum.appendChild(sm);
+    var count = el('span', 'prompt-count', '0자'); sum.appendChild(count);
+    var chev = el('span'); chev.innerHTML = CHEVRON_SVG; sum.appendChild(chev);
+    var pre = el('pre', 'prompt-pre'); pre.tabIndex = 0;
+    det.appendChild(sum); det.appendChild(pre);
+    var acts = el('div', 'sw-acts');
+    var copyBtn = el('button', 'btn btn-gold btn-copy derive-copy', '📋 프롬프트 복사'); copyBtn.type = 'button';
+    var resCopy = el('button', 'btn btn-sm derive-rescopy', '📋 결과 복사'); resCopy.type = 'button';
+    acts.appendChild(copyBtn); acts.appendChild(resCopy);
+    var lab = el('label', 'paste-label'); lab.htmlFor = 'dv-' + def.key;
+    lab.appendChild(el('span', null, '결과 붙여넣기'));
+    lab.appendChild(el('span', 'sub', 'AI 답만 — 이 브라우저에만 자동 저장'));
+    var ta = el('textarea', 'result-area derive-ta'); ta.id = 'dv-' + def.key; ta.rows = 4;
+    ta.setAttribute('aria-label', def.name + ' 결과 붙여넣기');
+    var stats = el('div', 'stats derive-stats');
+    var s1 = el('span', 'st-chars'), s2 = el('span', 'st-nospace');
+    stats.appendChild(s1); stats.appendChild(s2);
+    card.appendChild(top); card.appendChild(desc); card.appendChild(det); card.appendChild(acts); card.appendChild(lab); card.appendChild(ta); card.appendChild(stats);
+    copyBtn.addEventListener('click', function(){
+      if(!state.current) return;
+      if(!finalValue().trim()){ toast('최종본이 비어 있어요. 먼저 최종본을 완성해 주세요.', 'err'); return; }
+      copyText(buildDerivePrompt(def.key)).then(function(ok){
+        toast(ok ? '‘' + def.name + '’ 프롬프트를 복사했어요. AI에 붙여넣어 주세요.' : '복사에 실패했어요. 프롬프트 원문을 길게 눌러 직접 복사해 주세요.', ok ? 'ok' : 'err');
+      });
+    });
+    resCopy.addEventListener('click', function(){
+      if(!state.current) return;
+      var t = (state.current.derive && state.current.derive[def.key]) || '';
+      if(!t.trim()){ toast('복사할 결과가 아직 비어 있어요.', 'err'); return; }
+      copyText(t).then(function(ok){ toast(ok ? '‘' + def.name + '’ 결과를 복사했어요.' : '복사에 실패했어요.', ok ? 'ok' : 'err'); });
+    });
+    ta.addEventListener('input', function(){
+      if(!state.current) return;
+      if(!state.current.derive) state.current.derive = emptyDerive();
+      state.current.derive[def.key] = ta.value;
+      updateDeriveStatsRow(s1, s2, ta.value);
+      scheduleSave();
+    });
+    grid.appendChild(card);
+    return { key:def.key, card:card, pre:pre, count:count, ta:ta, s1:s1, s2:s2 };
+  });
+}
+function updateDerivePreviews(){
+  if(!state.current || !deriveRefs.length) return;
+  deriveRefs.forEach(function(ref){
+    var txt = buildDerivePrompt(ref.key);
+    ref.pre.textContent = txt;
+    ref.count.textContent = txt.length.toLocaleString() + '자';
+    var val = (state.current.derive && state.current.derive[ref.key]) || '';
+    if(ref.ta.value !== val) ref.ta.value = val;
+    updateDeriveStatsRow(ref.s1, ref.s2, val);
+  });
+}
+function renderDerive(){
+  if(!byId('derive-panel')) return;
+  if(!deriveRefs.length) buildDeriveCards();
+  updateDerivePreviews();
+}
+
+/* ---------- 🎭 나만의 페르소나 저장함 (모달) ---------- */
+function refreshPromptsAfterPersona(){
+  if(!state.current) return;
+  if(currentView === 'input'){ updateLive(); updatePlanPromptPreview(); }
+  if(boardProjectId === state.current.id && cardRefs.length){
+    cardRefs.forEach(function(r){ updatePrompt(r.i); });
+  }
+  if(!byId('stepwrite-panel').hidden) updateStepWriteCards();
+  if(deriveRefs.length) updateDerivePreviews();
+}
+function renderPersonaList(){
+  var list = byId('persona-list'); if(!list) return;
+  list.textContent = '';
+  var ps = state.personas || [];
+  if(!ps.length){ list.appendChild(el('p', 'persona-empty', '저장된 페르소나가 없습니다. 아래에서 새 페르소나를 추가해 보세요.')); return; }
+  ps.forEach(function(p){
+    var item = el('div', 'persona-item' + (p.active ? ' is-on' : ''));
+    var sw = el('label', 'switch');
+    var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!p.active;
+    cb.setAttribute('aria-label', '페르소나 ON/OFF: ' + p.name);
+    var ui = el('span', 'switch-ui');
+    var txt = el('span', 'switch-txt', p.active ? 'ON' : 'OFF');
+    sw.appendChild(cb); sw.appendChild(ui); sw.appendChild(txt);
+    cb.addEventListener('change', function(){ togglePersona(p.id, cb.checked); });
+    var info = el('div', 'persona-info');
+    info.appendChild(el('div', 'persona-name', p.name));
+    var bits = [];
+    if((p.role || '').trim()) bits.push('역할: ' + p.role.trim());
+    if((p.view || '').trim()) bits.push('관점: ' + p.view.trim());
+    if((p.tone || '').trim()) bits.push('말투: ' + p.tone.trim());
+    info.appendChild(el('div', 'persona-meta', bits.join('\n')));
+    var acts = el('div', 'persona-acts');
+    var edit = el('button', 'btn btn-sm persona-edit', '편집'); edit.type = 'button';
+    edit.addEventListener('click', function(){ startEditPersona(p.id); });
+    var del = el('button', 'btn btn-sm btn-danger persona-del', '삭제'); del.type = 'button';
+    del.addEventListener('click', function(){
+      askConfirm('페르소나 삭제', '“' + p.name + '” 페르소나를 삭제할까요? 이 페르소나가 포함된 프롬프트에서 곧바로 빠집니다.', '삭제', function(){
+        state.personas = state.personas.filter(function(x){ return x.id !== p.id; });
+        if(editPersonaId === p.id) cancelPersonaEdit();
+        persist();
+        renderPersonaList();
+        refreshPromptsAfterPersona();
+        toast('페르소나를 삭제했어요.');
+      });
+    });
+    acts.appendChild(edit); acts.appendChild(del);
+    item.appendChild(sw); item.appendChild(info); item.appendChild(acts);
+    list.appendChild(item);
+  });
+}
+function togglePersona(id, active){
+  var p = (state.personas || []).filter(function(x){ return x.id === id; })[0];
+  if(!p) return;
+  p.active = !!active;
+  persist();
+  renderPersonaList();
+  refreshPromptsAfterPersona();
+  toast(active ? '‘' + p.name + '’ 페르소나를 켰어요. 모든 프롬프트 맨 위에 자동으로 들어갑니다.' : '‘' + p.name + '’ 페르소나를 껐어요.', 'ok');
+}
+function startEditPersona(id){
+  var p = (state.personas || []).filter(function(x){ return x.id === id; })[0];
+  if(!p) return;
+  editPersonaId = id;
+  byId('pf-name').value = p.name || '';
+  byId('pf-role').value = p.role || '';
+  byId('pf-view').value = p.view || '';
+  byId('pf-tone').value = p.tone || '';
+  byId('persona-form-title').textContent = '페르소나 편집 — ‘' + p.name + '’';
+  byId('pf-save').textContent = '💾 수정 저장';
+  byId('pf-cancel').hidden = false;
+  byId('pf-note').textContent = '내용을 고치고 수정 저장을 누르세요.';
+  byId('pf-name').focus();
+}
+function cancelPersonaEdit(){
+  editPersonaId = null;
+  ['pf-name','pf-role','pf-view','pf-tone'].forEach(function(id){ var n = byId(id); if(n) n.value = ''; });
+  if(byId('persona-form-title')) byId('persona-form-title').textContent = '새 페르소나 추가';
+  if(byId('pf-save')) byId('pf-save').textContent = '💾 저장';
+  if(byId('pf-cancel')) byId('pf-cancel').hidden = true;
+  if(byId('pf-note')) byId('pf-note').textContent = '이름과 내용을 적고 저장하면 목록에 추가됩니다.';
+}
+function savePersonaForm(){
+  var name = byId('pf-name').value.trim();
+  var role = byId('pf-role').value.trim();
+  var view = byId('pf-view').value.trim();
+  var tone = byId('pf-tone').value.trim();
+  if(!name){ toast('페르소나 이름을 먼저 적어 주세요.', 'err'); byId('pf-name').focus(); return; }
+  if(!role && !view && !tone){ toast('역할·관점·말투 중 하나 이상을 적어 주세요.', 'err'); byId('pf-role').focus(); return; }
+  if(editPersonaId){
+    var p = state.personas.filter(function(x){ return x.id === editPersonaId; })[0];
+    if(p){ p.name = name.slice(0, 40); p.role = role.slice(0, 300); p.view = view.slice(0, 300); p.tone = tone.slice(0, 300); }
+    toast('페르소나를 수정했어요.', 'ok');
+  } else {
+    state.personas.push({ id:'persona-' + uid(), name:name.slice(0, 40), role:role.slice(0, 300), view:view.slice(0, 300), tone:tone.slice(0, 300), active:true });
+    toast('페르소나를 저장했어요. ON 상태라 모든 프롬프트 맨 위에 자동으로 들어갑니다.', 'ok');
+  }
+  cancelPersonaEdit();
+  persist();
+  renderPersonaList();
+  refreshPromptsAfterPersona();
+}
+function openPersona(){
+  cancelPersonaEdit();
+  renderPersonaList();
+  byId('modal-persona').hidden = false;
+  byId('persona-close').focus();
+}
+function closePersona(){ byId('modal-persona').hidden = true; }
+
+/* ---------- 🎙️ 강단 프롬프터 (풀스크린 · 글씨 · 테마 · 타이머) ---------- */
+function detectSermonMinutes(){
+  if(!state.current) return null;
+  var t = parseLengthTarget(state.current.inputs.length || '');
+  return t.explicit ? t.minutes : null;
+}
+function fmtClock(sec){
+  sec = Math.max(0, Math.abs(Math.round(sec)));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return pad2(m) + ':' + pad2(s);
+}
+function updatePrompterClock(){
+  var node = byId('pr-remain'); if(!node) return;
+  var rem = prState.remaining;
+  if(rem >= 0){ node.textContent = fmtClock(rem); node.classList.remove('is-over'); }
+  else { node.textContent = '초과 +' + fmtClock(-rem); node.classList.add('is-over'); }
+}
+function renderPrompterTargets(){
+  var box = byId('pr-targets'); if(!box) return;
+  box.textContent = '';
+  prState.targets.forEach(function(o){
+    var b = el('button', 'pr-btn pr-target' + (o.min === prState.targetMin ? ' is-on' : ''), o.label);
+    b.type = 'button';
+    b.dataset.min = o.min;
+    b.setAttribute('aria-pressed', o.min === prState.targetMin ? 'true' : 'false');
+    b.addEventListener('click', function(){ setPrompterTarget(o.min); });
+    box.appendChild(b);
+  });
+}
+function resetPrompterTimer(){
+  if(prState.timerId){ clearInterval(prState.timerId); prState.timerId = null; }
+  prState.running = false;
+  prState.remaining = prState.targetMin * 60;
+  var b = byId('pr-start'); if(b) b.textContent = '▶ 시작';
+  if(byId('pr-remain')) updatePrompterClock();
+}
+function setPrompterTarget(min){
+  prState.targetMin = min;
+  renderPrompterTargets();
+  resetPrompterTimer();
+}
+function tickPrompter(){
+  if(!prState.running) return;
+  prState.remaining = Math.round((prState.endAt - Date.now()) / 1000);
+  updatePrompterClock();
+}
+function togglePrompterTimer(){
+  if(prState.running){
+    prState.remaining = Math.round((prState.endAt - Date.now()) / 1000);
+    prState.running = false;
+    if(prState.timerId){ clearInterval(prState.timerId); prState.timerId = null; }
+    byId('pr-start').textContent = '▶ 시작';
+    updatePrompterClock();
+    return;
+  }
+  prState.running = true;
+  prState.endAt = Date.now() + prState.remaining * 1000;
+  prState.timerId = setInterval(tickPrompter, 250);
+  byId('pr-start').textContent = '⏸ 일시정지';
+  updatePrompterClock();
+}
+function changePrompterFont(delta){
+  prState.fontSize = Math.max(20, Math.min(48, prState.fontSize + delta));
+  byId('prompter-text').style.fontSize = prState.fontSize + 'px';
+  byId('pr-font-px').textContent = prState.fontSize + 'px';
+}
+function updatePrompterThemeBtn(){
+  var b = byId('pr-theme-toggle'); if(!b) return;
+  b.textContent = prState.theme === 'ivory' ? '☀️ 아이보리 모드' : '🌙 다크 강단 모드';
+  b.setAttribute('aria-pressed', prState.theme === 'ivory' ? 'true' : 'false');
+  b.title = '눌러서 배경 테마 바꾸기 (다크 강단 ↔ 아이보리)';
+}
+function togglePrompterTheme(){
+  prState.theme = prState.theme === 'ivory' ? 'dark' : 'ivory';
+  byId('prompter').classList.toggle('theme-ivory', prState.theme === 'ivory');
+  updatePrompterThemeBtn();
+}
+function openPrompter(){
+  if(!state.current) return;
+  var txt = finalValue();
+  if(!txt.trim()){ toast('최종본이 비어 있어요. 최종본을 먼저 완성하거나 붙여넣어 주세요.', 'err'); return; }
+  var cur = state.current;
+  var box = byId('prompter');
+  var body = byId('prompter-text');
+  body.textContent = '';
+  body.style.fontSize = prState.fontSize + 'px';
+  var title = (cur.inputs.title || '').trim();
+  if(title) body.appendChild(el('div', 'pr-sermon-title', title));
+  var paras = txt.replace(/\r\n?/g, '\n').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  paras.forEach(function(t){ body.appendChild(el('p', null, t)); });
+  if(!paras.length) body.appendChild(el('p', 'pr-empty', '최종본이 비어 있습니다.'));
+  var detected = detectSermonMinutes();
+  var base = [10, 20, 35, 50];
+  var list = [];
+  if(detected && base.indexOf(detected) === -1) list.push({ min:detected, label:'재료 ' + detected + '분' });
+  base.forEach(function(m){
+    list.push({ min:m, label:(detected === m ? '재료 ' + m + '분' : m + '분') });
+  });
+  prState.targets = list;
+  prState.targetMin = detected || 20;
+  renderPrompterTargets();
+  box.classList.toggle('theme-ivory', prState.theme === 'ivory');
+  updatePrompterThemeBtn();
+  byId('pr-font-px').textContent = prState.fontSize + 'px';
+  resetPrompterTimer();
+  box.hidden = false;
+  prState.open = true;
+  document.body.style.overflow = 'hidden';
+  byId('prompter-body').scrollTop = 0;
+  byId('pr-close').focus();
+}
+function closePrompter(){
+  if(prState.timerId){ clearInterval(prState.timerId); prState.timerId = null; }
+  prState.running = false;
+  prState.open = false;
+  byId('prompter').hidden = true;
+  document.body.style.overflow = '';
+}
+
 /* ---------- 다운로드 ---------- */
 function downloadFile(name, content, mime){
   try{
@@ -2888,7 +3914,7 @@ function exportBackup(){
   if(!state.current) return;
   var cur = state.current;
   var payload = {
-    app:'이어글', kind:'ieogeul-backup', version:2,
+    app:'이어글', kind:'ieogeul-backup', version:3,
     exportedAt:new Date().toISOString(),
     project:JSON.parse(JSON.stringify(cur))
   };
@@ -3000,10 +4026,11 @@ function askConfirm(title, msg, okLabel, cb){
 function closeConfirm(){ byId('modal-confirm').hidden = true; confirmCb = null; }
 
 function resetAll(){
-  askConfirm('전체 초기화', '이 브라우저에 저장된 작업물·최근 프로젝트·가져온 프리셋이 모두 삭제됩니다. 되돌릴 수 없어요. 필요한 작업물은 먼저 [작업 백업 (JSON)]으로 내보내 두세요.', '모두 삭제', function(){
+  askConfirm('전체 초기화', '이 브라우저에 저장된 작업물·최근 프로젝트·가져온 프리셋·페르소나가 모두 삭제됩니다. 되돌릴 수 없어요. 필요한 작업물은 먼저 [작업 백업 (JSON)]으로 내보내 두세요.', '모두 삭제', function(){
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
-    state = { current:null, projects:[], customPresets:[] };
+    state = { current:null, projects:[], customPresets:[], personas:defaultPersonas() };
     cardRefs = []; boardProjectId = null; boardPresetId = null; finalProjectId = null; liveTab = 0;
+    swRefs = []; swProjectId = null; swPresetId = null;
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
     for(var li = 0; li < LEGACY_KEYS.length; li++){ try{ localStorage.removeItem(LEGACY_KEYS[li]); }catch(e3){} }
     persist();
@@ -3053,7 +4080,7 @@ function updateInstallUI(){
   if(tryBtn){ tryBtn.hidden = isStandalone(); }
   if(status){
     var s = '오프라인 캐싱(Service Worker): ';
-    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v2.2';
+    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v3.0';
     else if(location.protocol === 'file:') s += '파일(file://)로 열어 꺼짐 — 이 파일 하나로 모든 기능은 그대로 동작합니다.';
     else if(!isSecureForSW()) s += 'HTTPS 주소에서 자동으로 켜져요.';
     else s += '미등록' + (swRegError ? ' (' + swRegError + ')' : '');
@@ -3188,6 +4215,7 @@ function bindStatic(){
     state.current.finalText = byId('final-text').value;
     state.current.finalTouched = true;
     updateFinalStats();
+    updateDerivePreviews();
     scheduleSave();
   });
   byId('btn-load-step4').addEventListener('click', function(){
@@ -3200,6 +4228,7 @@ function bindStatic(){
     updateFinalStats();
     populateDiffSelects(getPreset(state.current.presetId));
     renderDiff();
+    updateDerivePreviews();
     scheduleSave();
     toast('④ 최종 검수 결과를 최종본으로 불러왔어요.', 'ok');
   });
@@ -3265,6 +4294,27 @@ function bindStatic(){
   byId('help-ok').addEventListener('click', closeHelp);
   byId('modal-help').addEventListener('click', function(e){ if(e.target === byId('modal-help')) closeHelp(); });
 
+  /* v3: 페르소나 모달 */
+  byId('btn-persona').addEventListener('click', openPersona);
+  byId('help-persona').addEventListener('click', function(){ closeHelp(); openPersona(); });
+  byId('persona-close').addEventListener('click', closePersona);
+  byId('persona-ok').addEventListener('click', closePersona);
+  byId('modal-persona').addEventListener('click', function(e){ if(e.target === byId('modal-persona')) closePersona(); });
+  byId('pf-save').addEventListener('click', savePersonaForm);
+  byId('pf-cancel').addEventListener('click', cancelPersonaEdit);
+
+  /* v3: 스텝별 쪼개 쓰기 */
+  byId('btn-sw-merge').addEventListener('click', mergeStepWrite);
+
+  /* v3: 강단 프롬프터 */
+  byId('btn-prompter').addEventListener('click', openPrompter);
+  byId('pr-close').addEventListener('click', closePrompter);
+  byId('pr-font-down').addEventListener('click', function(){ changePrompterFont(-2); });
+  byId('pr-font-up').addEventListener('click', function(){ changePrompterFont(2); });
+  byId('pr-theme-toggle').addEventListener('click', togglePrompterTheme);
+  byId('pr-start').addEventListener('click', togglePrompterTimer);
+  byId('pr-reset').addEventListener('click', resetPrompterTimer);
+
   /* 확인 모달 */
   byId('confirm-cancel').addEventListener('click', closeConfirm);
   byId('confirm-ok').addEventListener('click', function(){
@@ -3276,7 +4326,9 @@ function bindStatic(){
 
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
-      if(!byId('modal-confirm').hidden) closeConfirm();
+      if(!byId('prompter').hidden) closePrompter();
+      else if(!byId('modal-persona').hidden) closePersona();
+      else if(!byId('modal-confirm').hidden) closeConfirm();
       else if(!byId('modal-install').hidden) closeInstall();
       else if(!byId('modal-help').hidden) closeHelp();
     }

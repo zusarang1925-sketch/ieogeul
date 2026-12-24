@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="description" content="이어글 v2.0 — 여러 AI와 함께 초안·비평·보완·최종 검수를 이어 가는 무료 멀티 AI 협업 보드. 7종 프리셋, 6개 AI 자유 선택, PWA 설치형 앱, API 키 0원, 가입 0개, 모든 내용은 내 브라우저에만 저장.">
 <meta name="theme-color" content="#1B2A41">
-<title>이어글 — 멀티 AI 협업 보드 (v2.1)</title>
+<title>이어글 — 멀티 AI 협업 보드 (v2.2)</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="application-name" content="이어글">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2131,18 +2131,38 @@ function renderHints(field, list, curVal){
   var box = byId('hint-' + field); if(!box) return;
   box.textContent = '';
   if(!list || !list.length) return;
+  var multi = (field === 'audience' || field === 'tone' || field === 'extra');
+  var parts = (curVal || '').split(/\s*\/\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
   list.forEach(function(v){
-    var b = el('button', 'hint-chip' + (v === curVal ? ' is-on' : ''), v);
+    var isOn = multi ? (parts.indexOf(v) !== -1) : (v === curVal);
+    var b = el('button', 'hint-chip' + (isOn ? ' is-on' : ''), v);
     b.type = 'button';
+    b.title = multi ? '여러 개를 눌러 함께 고를 수 있어요 (다시 누르면 해제)' : '누르면 입력칸에 들어가며, 직접 고쳐 쓸 수 있어요';
     b.addEventListener('click', function(){
-      byId('in-' + field).value = v;
-      state.current.inputs[field] = v;
+      var nextVal;
+      if(multi){
+        var curParts = (state.current.inputs[field] || '').split(/\s*\/\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
+        var idx = curParts.indexOf(v);
+        if(idx === -1) curParts.push(v);
+        else curParts.splice(idx, 1);
+        nextVal = curParts.join(' / ');
+      } else {
+        nextVal = v;
+      }
+      byId('in-' + field).value = nextVal;
+      state.current.inputs[field] = nextVal;
       renderInput();
       onInputsChanged();
       var inp = byId('in-' + field); if(inp && inp.focus) inp.focus();
     });
     box.appendChild(b);
   });
+  if(multi){
+    var hintNote = el('span', 'muted', ' · 여러 개 선택·직접 입력 가능');
+    hintNote.style.fontSize = '11px';
+    hintNote.style.alignSelf = 'center';
+    box.appendChild(hintNote);
+  }
   if(field === 'length'){
     var custom = !!(curVal || '').trim() && list.indexOf(curVal) === -1;
     var direct = el('button', 'hint-chip hint-direct' + (custom ? ' is-on' : ''), '＋ 직접 입력');
@@ -3033,7 +3053,7 @@ function updateInstallUI(){
   if(tryBtn){ tryBtn.hidden = isStandalone(); }
   if(status){
     var s = '오프라인 캐싱(Service Worker): ';
-    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v2.1';
+    if(swRegistered) s += '준비됨 · 캐시 버전 ieogeul-v2.2';
     else if(location.protocol === 'file:') s += '파일(file://)로 열어 꺼짐 — 이 파일 하나로 모든 기능은 그대로 동작합니다.';
     else if(!isSecureForSW()) s += 'HTTPS 주소에서 자동으로 켜져요.';
     else s += '미등록' + (swRegError ? ' (' + swRegError + ')' : '');
